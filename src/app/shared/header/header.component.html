@@ -1,0 +1,93 @@
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-links">
+      <a href="#">
+        <i class="bi bi-geo-alt"></i> Store Locator
+      </a>
+      <span class="divider">|</span>
+      <a href="#">
+        <i class="bi bi-envelope"></i> Contact Us
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN HEADER -->
+<header class="main-header">
+  <div class="container">
+    <div class="header-inner">
+
+      <!-- Hamburger (mobile only) -->
+      <button class="hamburger-btn" (click)="toggleMobileNav()">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <!-- Logo -->
+      <a href="/" class="brand-logo">Skins</a>
+
+      <!-- Desktop Actions -->
+      <div class="header-actions">
+        <a href="#" title="My Account"><i class="bi bi-person"></i></a>
+        <a href="#" title="Shopping Cart" class="icon-badge">
+          <i class="bi bi-bag"></i>
+          <span class="badge-count">0</span>
+        </a>
+        <a href="#" title="Wishlist" class="icon-badge">
+          <i class="bi bi-heart"></i>
+          <span class="badge-count">0</span>
+        </a>
+        <a href="#" title="Search"><i class="bi bi-search"></i></a>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="main-nav">
+  <div class="container">
+    <ul class="nav-list">
+      <li><a class="nav-link brands" href="#">Brands</a></li>
+      <li><a class="nav-link" href="#">New In</a></li>
+      <li><a class="nav-link" href="#">Sample Service</a></li>
+      <li><a class="nav-link" href="#">Gift Cards &amp; Gifts</a></li>
+      <li><a class="nav-link" href="#">Archive</a></li>
+      <li><a class="nav-link" href="#">Fragrance</a></li>
+      <li><a class="nav-link" href="#">Make-up</a></li>
+      <li><a class="nav-link" href="#">Care</a></li>
+      <li><a class="nav-link" href="#">Hair Care</a></li>
+      <li><a class="nav-link" href="#">Home &amp; Lifestyle</a></li>
+      <li><a class="nav-link" href="#">Skins Exclusives</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- MOBILE NAV OVERLAY -->
+<div class="mobile-nav" [class.open]="mobileNavOpen">
+  <div class="mobile-nav-header">
+    <span class="brand-logo">Skins</span>
+    <button class="close-btn" (click)="toggleMobileNav()">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+  <ul class="mobile-nav-links">
+    <li><a href="#">Brands</a></li>
+    <li><a href="#">New In</a></li>
+    <li><a href="#">Sample Service</a></li>
+    <li><a href="#">Gift Cards &amp; Gifts</a></li>
+    <li><a href="#">Archive</a></li>
+    <li><a href="#">Fragrance</a></li>
+    <li><a href="#">Make-up</a></li>
+    <li><a href="#">Care</a></li>
+    <li><a href="#">Hair Care</a></li>
+    <li><a href="#">Home &amp; Lifestyle</a></li>
+    <li><a href="#">Skins Exclusives</a></li>
+    <li class="mobile-nav-divider">
+      <a href="#"><i class="bi bi-person me-2"></i>My Account</a>
+    </li>
+    <li><a href="#"><i class="bi bi-heart me-2"></i>Wishlist</a></li>
+    <li><a href="#"><i class="bi bi-geo-alt me-2"></i>Store Locator</a></li>
+    <li><a href="#"><i class="bi bi-envelope me-2"></i>Contact Us</a></li>
+  </ul>
+</div>
