@@ -8,6 +8,12 @@ import { FooterComponent } from './shared/footer/footer.component';
 import { HomeComponent } from './pages/home/home.component';
 import { ShopComponent } from './pages/shop/shop.component';
 import { NewInComponent } from './pages/new-in/new-in.component';
+import { FragranceComponent } from './pages/fragrance/fragrance.component';
+import { MakeUpComponent } from './pages/make-up/make-up.component';
+import { CareComponent } from './pages/care/care.component';
+import { HairCareComponent } from './pages/hair-care/hair-care.component';
+import { ProductviewComponent } from './pages/productview/productview.component';
+import { SkinExclusiveComponent } from './pages/skin-exclusive/skin-exclusive.component';
 
 @NgModule({
   declarations: [
@@ -16,7 +22,13 @@ import { NewInComponent } from './pages/new-in/new-in.component';
     FooterComponent,
     HomeComponent,
     ShopComponent,
-    NewInComponent
+    NewInComponent,
+    FragranceComponent,
+    MakeUpComponent,
+    CareComponent,
+    HairCareComponent,
+    ProductviewComponent,
+    SkinExclusiveComponent
   ],
   imports: [
     BrowserModule,
