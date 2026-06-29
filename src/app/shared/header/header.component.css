@@ -54,6 +54,27 @@
   align-items: center;
   gap: 22px;
 }
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-input {
+  width: 220px;
+  height: 38px;
+  border: 1px solid #E8E2D9;
+  border-radius: 20px;
+  padding: 0 15px;
+  font-size: 14px;
+  outline: none;
+  transition: all .3s ease;
+}
+
+.search-input:focus {
+  border-color: #B89B72;
+}
+
 .header-actions a {
   font-size: 18px;
   color: #3A3530;

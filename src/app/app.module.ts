@@ -3,6 +3,9 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+
+import { CarouselModule } from 'ngx-owl-carousel-o';
+
 import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
 import { HomeComponent } from './pages/home/home.component';
@@ -14,6 +17,9 @@ import { CareComponent } from './pages/care/care.component';
 import { HairCareComponent } from './pages/hair-care/hair-care.component';
 import { ProductviewComponent } from './pages/productview/productview.component';
 import { SkinExclusiveComponent } from './pages/skin-exclusive/skin-exclusive.component';
+import { BestSellersComponent } from './pages/best-sellers/best-sellers.component';
+import { CartSideBarComponent } from './shared/header/cart-side-bar/cart-side-bar.component';
+
 
 @NgModule({
   declarations: [
@@ -28,11 +34,14 @@ import { SkinExclusiveComponent } from './pages/skin-exclusive/skin-exclusive.co
     CareComponent,
     HairCareComponent,
     ProductviewComponent,
-    SkinExclusiveComponent
+    SkinExclusiveComponent,
+    BestSellersComponent,
+    CartSideBarComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+   CarouselModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -24,20 +24,34 @@
       </button>
 
       <!-- Logo -->
-      <a href="/" class="brand-logo">Skins</a>
+      <a href="/home" class="brand-logo">Skins</a>
 
       <!-- Desktop Actions -->
       <div class="header-actions">
-        <a href="#" title="My Account"><i class="bi bi-person"></i></a>
-        <a href="#" title="Shopping Cart" class="icon-badge">
-          <i class="bi bi-bag"></i>
-          <span class="badge-count">0</span>
+        <a href="#" title="My Account">
+          <i class="bi bi-person"></i>
         </a>
+
+
+
         <a href="#" title="Wishlist" class="icon-badge">
           <i class="bi bi-heart"></i>
           <span class="badge-count">0</span>
         </a>
-        <a href="#" title="Search"><i class="bi bi-search"></i></a>
+
+        <a title="Shopping Cart" class="icon-badge" (click)="openCart()">
+          <i class="bi bi-bag"></i>
+          <span class="badge-count">0</span>
+        </a>
+
+        <!-- Search -->
+        <div class="search-container">
+          <input *ngIf="showSearch" type="text" class="search-input" placeholder="Search products..." />
+
+          <a href="javascript:void(0)" (click)="toggleSearch()" title="Search">
+            <i class="bi bi-search"></i>
+          </a>
+        </div>
       </div>
 
     </div>
@@ -48,7 +62,7 @@
 <nav class="main-nav">
   <div class="container">
     <ul class="nav-list">
-      
+
       <li><a class="nav-link" href="/newIn">New In</a></li>
       <li><a class="nav-link" href="/fragrance">Fragrance</a></li>
       <li><a class="nav-link" href="/make-up">Make-up</a></li>
@@ -69,7 +83,7 @@
     </button>
   </div>
   <ul class="mobile-nav-links">
-   
+
     <li><a href="/newIn">New In</a></li>
     <li><a href="/fragrance">Fragrance</a></li>
     <li><a href="/make-up">Make-up</a></li>
@@ -84,3 +98,6 @@
     <li><a href="#"><i class="bi bi-envelope me-2"></i>Contact Us</a></li>
   </ul>
 </div>
+
+
+<app-cart-side-bar *ngIf="showCart"></app-cart-side-bar>

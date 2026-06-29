@@ -8,6 +8,22 @@ import { Component, HostListener } from '@angular/core';
 export class HeaderComponent {
   mobileNavOpen = false;
 
+  showCart = false
+
+  showSearch = false;
+
+  toggleSearch() {
+    this.showSearch = !this.showSearch;
+  }
+
+
+  openCart() {
+    this.showCart = true;
+    console.log('clicked');
+    
+  }
+
+
   toggleMobileNav() {
     this.mobileNavOpen = !this.mobileNavOpen;
     document.body.style.overflow = this.mobileNavOpen ? 'hidden' : '';
