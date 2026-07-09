@@ -19,6 +19,7 @@ import { ProductviewComponent } from './pages/productview/productview.component'
 import { SkinExclusiveComponent } from './pages/skin-exclusive/skin-exclusive.component';
 import { BestSellersComponent } from './pages/best-sellers/best-sellers.component';
 import { CartSideBarComponent } from './shared/header/cart-side-bar/cart-side-bar.component';
+import { AuthComponent } from './pages/auth/auth.component';
 
 
 @NgModule({
@@ -36,7 +37,8 @@ import { CartSideBarComponent } from './shared/header/cart-side-bar/cart-side-ba
     ProductviewComponent,
     SkinExclusiveComponent,
     BestSellersComponent,
-    CartSideBarComponent
+    CartSideBarComponent,
+    AuthComponent
   ],
   imports: [
     BrowserModule,

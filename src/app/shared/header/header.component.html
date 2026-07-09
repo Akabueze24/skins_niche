@@ -1,103 +1,210 @@
-<!-- TOP BAR -->
+<!-- ===========================
+        TOP BAR
+=========================== -->
 <div class="top-bar">
   <div class="container">
     <div class="top-bar-links">
-      <a href="#">
-        <i class="bi bi-geo-alt"></i> Store Locator
+
+      <a routerLink="/store-locator">
+        <i class="bi bi-geo-alt"></i>
+        Store Locator
       </a>
+
       <span class="divider">|</span>
-      <a href="#">
-        <i class="bi bi-envelope"></i> Contact Us
+
+      <a routerLink="/contact">
+        <i class="bi bi-envelope"></i>
+        Contact Us
       </a>
+
     </div>
   </div>
 </div>
 
-<!-- MAIN HEADER -->
+<!-- ===========================
+        MAIN HEADER
+=========================== -->
+
 <header class="main-header">
+
   <div class="container">
+
     <div class="header-inner">
 
-      <!-- Hamburger (mobile only) -->
-      <button class="hamburger-btn" (click)="toggleMobileNav()">
+      <!-- Mobile Hamburger -->
+      <button class="hamburger-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+
         <i class="bi bi-list"></i>
+
       </button>
 
       <!-- Logo -->
-      <a href="/home" class="brand-logo">Skins</a>
+      <a routerLink="/home" class="brand-logo">
+        Skins
+      </a>
 
-      <!-- Desktop Actions -->
+      <!-- Header Icons -->
       <div class="header-actions">
-        <a href="#" title="My Account">
+
+        <!-- Account -->
+        <a routerLink="/account" title="My Account">
           <i class="bi bi-person"></i>
         </a>
 
+        <!-- Wishlist -->
+        <a routerLink="/wishlist" class="icon-badge" title="Wishlist">
 
-
-        <a href="#" title="Wishlist" class="icon-badge">
           <i class="bi bi-heart"></i>
+
           <span class="badge-count">0</span>
+
         </a>
 
-        <a title="Shopping Cart" class="icon-badge" (click)="openCart()">
+        <!-- Cart -->
+        <a class="icon-badge" title="Shopping Cart" (click)="openCart()">
+
           <i class="bi bi-bag"></i>
+
           <span class="badge-count">0</span>
+
         </a>
 
         <!-- Search -->
-        <div class="search-container">
-          <input *ngIf="showSearch" type="text" class="search-input" placeholder="Search products..." />
+        <button type="button" class="search-btn" (click)="toggleSearch()">
 
-          <a href="javascript:void(0)" (click)="toggleSearch()" title="Search">
-            <i class="bi bi-search"></i>
-          </a>
-        </div>
+          <i *ngIf="!showSearch" class="bi bi-search">
+          </i>
+
+          <i *ngIf="showSearch" class="bi bi-x-lg">
+          </i>
+
+        </button>
+
       </div>
 
     </div>
+
   </div>
+
 </header>
 
-<!-- NAVBAR -->
-<nav class="main-nav">
+<!-- ===========================
+      SEARCH PANEL
+=========================== -->
+
+<div class="search-panel" [class.open]="showSearch">
+
   <div class="container">
-    <ul class="nav-list">
 
-      <li><a class="nav-link" href="/newIn">New In</a></li>
-      <li><a class="nav-link" href="/fragrance">Fragrance</a></li>
-      <li><a class="nav-link" href="/make-up">Make-up</a></li>
-      <li><a class="nav-link" href="/care">Care</a></li>
-      <li><a class="nav-link" href="/hair-care">Hair Care</a></li>
-      <li><a class="nav-link" href="/skin-exclusive">Skin Exclusive</a></li>
+    <form class="search-box">
 
-    </ul>
+      <!-- Search Input -->
+      <input type="text" class="search-panel-input" placeholder="Search for products, brands, skincare..."
+        autocomplete="off">
+
+      <!-- Search Button -->
+      <button type="submit" class="search-submit">
+
+        <i class="bi bi-search"></i>
+
+      </button>
+
+    </form>
+
   </div>
-</nav>
 
-<!-- MOBILE NAV OVERLAY -->
-<div class="mobile-nav" [class.open]="mobileNavOpen">
-  <div class="mobile-nav-header">
-    <span class="brand-logo">Skins</span>
-    <button class="close-btn" (click)="toggleMobileNav()">
-      <i class="bi bi-x"></i>
-    </button>
-  </div>
-  <ul class="mobile-nav-links">
-
-    <li><a href="/newIn">New In</a></li>
-    <li><a href="/fragrance">Fragrance</a></li>
-    <li><a href="/make-up">Make-up</a></li>
-    <li><a href="/care">Care</a></li>
-    <li><a href="hair-care">Hair Care</a></li>
-    <li><a href="skin-exclusive">Skins Exclusives</a></li>
-    <li class="mobile-nav-divider">
-      <a href="#"><i class="bi bi-person me-2"></i>My Account</a>
-    </li>
-    <li><a href="#"><i class="bi bi-heart me-2"></i>Wishlist</a></li>
-    <li><a href="#"><i class="bi bi-geo-alt me-2"></i>Store Locator</a></li>
-    <li><a href="#"><i class="bi bi-envelope me-2"></i>Contact Us</a></li>
-  </ul>
 </div>
 
+<!-- ===========================
+        DESKTOP NAV
+=========================== -->
+
+<nav class="main-nav">
+
+  <div class="container">
+
+    <ul class="nav-list">
+
+      <li><a routerLink="/newIn" class="nav-link">New In</a></li>
+      <li><a routerLink="/fragrance" class="nav-link">Fragrance</a></li>
+      <li><a routerLink="/make-up" class="nav-link">Make-up</a></li>
+      <li><a routerLink="/care" class="nav-link">Care</a></li>
+      <li><a routerLink="/hair-care" class="nav-link">Hair Care</a></li>
+      <li><a routerLink="/skin-exclusive" class="nav-link">Skin Exclusive</a></li>
+
+    </ul>
+
+  </div>
+
+</nav>
+
+<!-- ===========================
+      MOBILE OFFCANVAS
+=========================== -->
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+
+  <div class="offcanvas-header">
+
+    <h4 class="brand-logo">
+      Skins
+    </h4>
+
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas">
+    </button>
+
+  </div>
+
+  <div class="offcanvas-body">
+
+    <ul class="mobile-nav-links">
+
+      <li><a routerLink="/newIn" data-bs-dismiss="offcanvas">New In</a></li>
+
+      <li><a routerLink="/fragrance" data-bs-dismiss="offcanvas">Fragrance</a></li>
+
+      <li><a routerLink="/make-up" data-bs-dismiss="offcanvas">Make-up</a></li>
+
+      <li><a routerLink="/care" data-bs-dismiss="offcanvas">Care</a></li>
+
+      <li><a routerLink="/hair-care" data-bs-dismiss="offcanvas">Hair Care</a></li>
+
+      <li><a routerLink="/skin-exclusive" data-bs-dismiss="offcanvas">Skin Exclusive</a></li>
+
+      <li class="mobile-divider"></li>
+
+      <li>
+        <a routerLink="/account" data-bs-dismiss="offcanvas">
+          <i class="bi bi-person me-2"></i>
+          My Account
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/wishlist" data-bs-dismiss="offcanvas">
+          <i class="bi bi-heart me-2"></i>
+          Wishlist
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/store-locator" data-bs-dismiss="offcanvas">
+          <i class="bi bi-geo-alt me-2"></i>
+          Store Locator
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/contact" data-bs-dismiss="offcanvas">
+          <i class="bi bi-envelope me-2"></i>
+          Contact Us
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+</div>
 
 <app-cart-side-bar *ngIf="showCart"></app-cart-side-bar>

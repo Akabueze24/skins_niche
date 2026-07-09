@@ -2,16 +2,16 @@
    TOKENS
 ══════════════════════════════════ */
 :host {
-  --cream:      #FAF8F4;
-  --sand:       #EDE8DF;
-  --stone:      #C9BFB0;
-  --espresso:   #2C1F14;
-  --charcoal:   #3A3530;
-  --muted:      #7A716A;
-  --gold:       #B89B72;
+  --cream: #FAF8F4;
+  --sand: #EDE8DF;
+  --stone: #C9BFB0;
+  --espresso: #2C1F14;
+  --charcoal: #3A3530;
+  --muted: #7A716A;
+  --gold: #B89B72;
   --gold-light: #D4BA8A;
-  --white:      #FFFFFF;
-  --border:     #E8E2D9;
+  --white: #FFFFFF;
+  --border: #E8E2D9;
   --transition: 0.35s ease;
 }
 
@@ -27,6 +27,7 @@
   visibility: hidden;
   transition: opacity 0.4s ease, visibility 0.4s ease;
 }
+
 .cart-overlay.open {
   opacity: 1;
   visibility: visible;
@@ -39,7 +40,7 @@
   position: fixed;
   top: 0;
   right: 0;
-  width: 420px;
+  width: 400px;
   max-width: 100%;
   height: 100vh;
   background: var(--white);
@@ -48,88 +49,263 @@
   flex-direction: column;
   transform: translateX(0);
   transition: transform 0.4s ease;
-  box-shadow: -8px 0 32px rgba(44,31,20,0.12);
+  box-shadow: -8px 0 32px rgba(44, 31, 20, 0.12);
+  padding: 24px 24px 0;
+  overflow: hidden;
 }
+
 .cart-sidebar.open {
   transform: translateX(0);
 }
 
 /* ══════════════════════════════════
-   HEADER
+   CLOSE BUTTON
 ══════════════════════════════════ */
-.cart-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 22px 24px;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.cart-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--espresso);
-  margin: 0;
-}
 .cart-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
   background: none;
   border: none;
-  font-size: 26px;
-  color: var(--charcoal);
+  font-size: 22px;
+  color: var(--muted);
   cursor: pointer;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  transition: color var(--transition), background var(--transition);
+  transition: color var(--transition);
 }
+
 .cart-close-btn:hover {
-  background: var(--cream);
-  color: var(--gold);
+  color: var(--espresso);
 }
 
 /* ══════════════════════════════════
-   EMPTY STATE
+   TOP ROW — Item count + Subtotal
 ══════════════════════════════════ */
-.cart-empty {
-  flex: 1;
+.cart-top-row {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 40px 32px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
-.empty-icon {
-  font-size: 48px;
-  color: var(--stone);
-  margin-bottom: 20px;
-}
-.empty-text {
+
+.items-in-cart {
   font-size: 14px;
-  color: var(--muted);
-  line-height: 1.7;
-  max-width: 240px;
-  margin-bottom: 28px;
+  font-weight: 500;
+  color: var(--espresso);
+  margin: 0;
 }
-.btn-continue-shopping {
-  padding: 13px 32px;
+
+.subtotal-block {
+  text-align: right;
+}
+
+.subtotal-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 2px;
+}
+
+.subtotal-amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--espresso);
+  margin: 0;
+}
+
+/* ══════════════════════════════════
+   CHECKOUT BUTTON
+══════════════════════════════════ */
+.checkout-wrap {
+  padding: 18px 0;
+  flex-shrink: 0;
+}
+
+.btn-checkout {
+  width: 100%;
+  padding: 14px;
   background: var(--espresso);
   border: 1px solid var(--espresso);
   color: var(--white);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
   font-family: 'Jost', sans-serif;
   cursor: pointer;
   transition: background var(--transition), color var(--transition);
 }
-.btn-continue-shopping:hover {
-  background: transparent;
+
+.btn-checkout:hover {
+  background: var(--charcoal);
+}
+
+/* ══════════════════════════════════
+   CART ITEMS LIST
+══════════════════════════════════ */
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0 -24px;
+  padding: 0 24px 24px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+
+.cart-item:first-child {
+  border-top: none;
+}
+
+/* Image */
+.item-img {
+  width: 52px;
+  height: 68px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Details */
+.item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-name {
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--espresso);
+  margin: 0 0 6px;
+  font-weight: 500;
+}
+
+.item-price {
+  font-size: 14px;
+  color: var(--espresso);
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.item-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================
+   QUANTITY BOX
+========================================== */
+
+.qty-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Minus & Plus */
+
+.qty-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--espresso);
+  transition: .3s;
+}
+
+.qty-btn:hover {
+  background: var(--cream);
+}
+
+/* Quantity */
+
+.qty-input-sm {
+  width: 42px;
+  height: 34px;
+  border: none;
+  outline: none;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--espresso);
+  background: #fff;
+  pointer-events: none;
+}
+
+/* ==========================================
+   DELETE BUTTON
+========================================== */
+
+.remove-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .3s;
+}
+
+.remove-btn:hover {
+  color: #d62828;
+}
+
+/* Icons (edit + delete) */
+.item-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.icon-btn-sm {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition);
+}
+
+.icon-btn-sm:hover {
+  color: var(--espresso);
+}
+
+.item-icons{
+    margin-left:auto;
+}
+
+.icon-btn-sm{
+    margin-left:auto;
 }
 
 /* ══════════════════════════════════

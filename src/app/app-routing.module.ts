@@ -10,6 +10,7 @@ import { HairCareComponent } from './pages/hair-care/hair-care.component';
 import { ProductviewComponent } from './pages/productview/productview.component';
 import { SkinExclusiveComponent } from './pages/skin-exclusive/skin-exclusive.component';
 import { BestSellersComponent } from './pages/best-sellers/best-sellers.component';
+import { AuthComponent } from './pages/auth/auth.component';
 
 const routes: Routes = [
   {path: '', component: HomeComponent},
@@ -20,9 +21,10 @@ const routes: Routes = [
   {path: 'make-up', component: MakeUpComponent},
   {path: 'care', component: CareComponent},
   {path: 'hair-care', component: HairCareComponent},
-  {path: 'product-view', component: ProductviewComponent},
+  {path: 'product-view/:slug', component: ProductviewComponent},
   {path: 'skin-exclusive', component: SkinExclusiveComponent},
-  {path: 'best-sellers', component: BestSellersComponent}
+  {path: 'best-sellers', component: BestSellersComponent},
+  {path: 'account', component: AuthComponent}
   
 ];
 
