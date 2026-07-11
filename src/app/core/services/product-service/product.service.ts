@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Product } from '../../models/product.model';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -223,6 +224,10 @@ export class ProductService {
       active: true
     }
   ];
+  private productsSubject = new BehaviorSubject<Product[]>(this.products);
+
+  products$ = this.productsSubject.asObservable();
+
   constructor() { }
 
   // get all products
@@ -236,4 +241,28 @@ export class ProductService {
     return this.products.find(product => product.slug === slug)
   }
 
+  searchProducts(searchTerm: string) {
+
+    const term = searchTerm.toLowerCase();
+
+    const filteredProducts = this.products.filter(product =>
+      product.name.toLowerCase().includes(term) ||
+      product.brand.toLowerCase().includes(term) ||
+      product.category.toLowerCase().includes(term)
+    );
+
+    this.productsSubject.next(filteredProducts);
+  }
+
+  getSearchSuggestions(searchTerm: string): Product[] {
+
+    const term = searchTerm.toLowerCase();
+
+    return this.products.filter(product =>
+      product.name.toLowerCase().includes(term) ||
+      product.brand.toLowerCase().includes(term) ||
+      product.category.toLowerCase().includes(term)
+    );
+
+  }
 }

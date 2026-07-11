@@ -20,6 +20,7 @@ import { SkinExclusiveComponent } from './pages/skin-exclusive/skin-exclusive.co
 import { BestSellersComponent } from './pages/best-sellers/best-sellers.component';
 import { CartSideBarComponent } from './shared/header/cart-side-bar/cart-side-bar.component';
 import { AuthComponent } from './pages/auth/auth.component';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -43,7 +44,8 @@ import { AuthComponent } from './pages/auth/auth.component';
   imports: [
     BrowserModule,
     AppRoutingModule,
-   CarouselModule
+    CarouselModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
