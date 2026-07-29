@@ -1,0 +1,61 @@
+.toast-message {
+
+    position: fixed;
+
+    top: 100px;
+
+    right: 30px;
+
+    background: #111;
+
+    color: white;
+
+    padding: 15px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    border-radius: 5px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    z-index: 99999;
+
+    animation: slideIn .3s ease;
+
+}
+
+
+.toast-message i {
+
+    color: #4caf50;
+
+    font-size: 20px;
+
+}
+
+
+@keyframes slideIn {
+
+
+    from {
+
+        transform: translateX(100%);
+
+        opacity: 0;
+
+    }
+
+
+    to {
+
+        transform: translateX(0);
+
+        opacity: 1;
+
+    }
+
+}

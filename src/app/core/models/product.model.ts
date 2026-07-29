@@ -1,6 +1,7 @@
 import { Category } from "./category.model";
 import { Brand } from "./brand.model";
 import { ProductSize } from "./productSize.model";
+import { Collection } from "./collection.model";
 
 
 export interface Product {
@@ -27,9 +28,7 @@ export interface Product {
     rating: number;
     reviewCount: number;
 
-    featured: boolean;
-    newArrival: boolean;
-    bestSeller: boolean;
+    collections: Collection[];
 
     active: boolean;
 }

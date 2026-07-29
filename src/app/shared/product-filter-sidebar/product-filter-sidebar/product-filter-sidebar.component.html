@@ -1,0 +1,124 @@
+<div class="sidebar">
+
+    <!-- Category -->
+    <div class="filter-group">
+        <div class="filter-header" (click)="toggleCategory()">
+            <span>Category</span>
+            <i class="bi" [ngClass]="brandOpen ? 'bi-chevron-up' : 'bi-chevron-down'">
+            </i>
+        </div>
+        <ul class="filter-list" id="category-list" *ngIf="categoryOpen">
+            <li *ngFor="let category of categories">
+                <a routerLink="/shop" [queryParams]="{category: category}" class="filter-link active"  [class.active]="filters.category === category" >
+                    <i class="bi bi-chevron-right"></i> {{( formatLabel(category))}}
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+
+    <!-- Collection -->
+    <div class="filter-group">
+
+        <div class="filter-header" (click)="toggleCollection()">
+            <span>Collection</span>
+
+            <i class="bi" [ngClass]="collectionOpen ? 'bi-chevron-up' : 'bi-chevron-down'">
+            </i>
+
+        </div>
+
+        <ul class="filter-list" *ngIf="collectionOpen">
+
+            <li *ngFor="let collection of collections">
+
+                <a class="filter-link" (click)="selectCollection(collection)" [class.active]="filters.collections?.includes(collection)">
+
+                    {{ formatLabel(collection)}}
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- Brand -->
+    <div class="filter-group">
+        <div class="filter-header" (click)="toggleBrand()">
+            <span>Brand</span>
+            <i class="bi" [ngClass]="categoryOpen ? 'bi-chevron-up' : 'bi-chevron-down'">
+            </i>
+        </div>
+
+        <ul class="filter-list" *ngIf="brandOpen">
+            <li *ngFor="let brand of brands "><a routerLink="/shop" [queryParams]="{brand: brand}"
+                    queryParamsHandling="merge" class="filter-link"  [class.active]="filters.brand === brand">{{formatLabel(brand)}}</a></li>
+
+        </ul>
+    </div>
+
+    <!-- Price -->
+    <div class="filter-group">
+        <div class="filter-header" (click)="togglePrice()">
+            <span>Price</span>
+            <i class="bi" [ngClass]="priceOpen ? 'bi-chevron-up' : 'bi-chevron-down'">
+            </i>
+        </div>
+
+        <ul class="filter-list" *ngIf="priceOpen">
+            <ul class="filter-list" *ngIf="priceOpen">
+
+                <li>
+                    <a class="filter-link" (click)="selectPrice({max:500})" >
+
+                        Under R500
+
+                    </a>
+                </li>
+
+
+                <li>
+                    <a class="filter-link" (click)="selectPrice({min:500,max:1000})">
+
+                        R500 – R1,000
+
+                    </a>
+                </li>
+
+
+                <li>
+                    <a class="filter-link" (click)="selectPrice({min:1000,max:2000})">
+
+                        R1,000 – R2,000
+
+                    </a>
+                </li>
+
+
+                <li>
+                    <a class="filter-link" (click)="selectPrice({min:2000,max:5000})">
+
+                        R2,000 – R5,000
+
+                    </a>
+                </li>
+
+
+                <li>
+                    <a class="filter-link" (click)="selectPrice({min:5000})">
+
+                        Over R5,000
+
+                    </a>
+                </li>
+
+
+            </ul>
+        </ul>
+    </div>
+
+</div>

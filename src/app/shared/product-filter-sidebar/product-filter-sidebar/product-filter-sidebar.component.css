@@ -1,0 +1,413 @@
+/* ══════════════════════════════════
+   TOKENS
+══════════════════════════════════ */
+
+:host {
+
+  --cream: #FAF8F4;
+  --espresso: #2C1F14;
+  --charcoal: #3A3530;
+  --muted: #7A716A;
+  --gold: #B89B72;
+
+  --white: #FFFFFF;
+  --border: #E8E2D9;
+
+  --transition: .35s ease;
+
+  display: block;
+
+}
+
+
+
+
+
+/* ══════════════════════════════════
+   SIDEBAR CONTAINER
+══════════════════════════════════ */
+
+
+.sidebar {
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+
+  width: 100%;
+
+}
+
+
+
+
+
+
+
+/* ══════════════════════════════════
+   FILTER GROUP
+══════════════════════════════════ */
+
+
+.filter-group {
+
+  border-bottom: 1px solid var(--border);
+
+}
+
+
+.filter-group:last-child {
+
+  border-bottom: none;
+
+}
+
+
+
+
+
+
+
+/* ══════════════════════════════════
+   FILTER HEADER
+══════════════════════════════════ */
+
+
+.filter-header {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 16px 20px;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  transition: background var(--transition);
+
+}
+
+
+
+.filter-header:hover {
+
+  background: var(--cream);
+
+}
+
+
+
+.filter-header span {
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  letter-spacing: .2em;
+
+  text-transform: uppercase;
+
+  color: var(--espresso);
+
+}
+
+
+
+.filter-header i {
+
+  font-size: 12px;
+
+  color: var(--muted);
+
+  transition: transform var(--transition);
+
+}
+
+
+
+
+
+
+
+/* ══════════════════════════════════
+   FILTER LIST
+══════════════════════════════════ */
+
+
+.filter-list {
+
+  list-style: none;
+
+  margin: 0;
+
+  padding: 0 0 12px;
+
+  overflow: hidden;
+
+  max-height: 500px;
+
+  transition: max-height .4s ease;
+
+}
+
+
+
+.filter-list.collapsed {
+
+  max-height: 0;
+
+  padding-bottom: 0;
+
+}
+
+
+
+
+
+
+
+/* ══════════════════════════════════
+   FILTER ITEMS
+══════════════════════════════════ */
+
+
+.filter-item {
+
+  padding: 0;
+
+}
+
+
+
+
+
+.filter-link {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 9px 20px;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--charcoal);
+
+  font-size: 13px;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    color var(--transition),
+    background var(--transition);
+
+}
+
+
+
+.filter-link:hover {
+
+  color: var(--gold);
+
+  background: var(--cream);
+
+}
+
+
+
+.filter-link.active {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.filter-link.active::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+
+
+
+
+.filter-link i {
+
+  font-size: 10px;
+
+  color: var(--border);
+
+}
+
+
+
+
+
+
+
+/* ══════════════════════════════════
+   DISABLED FILTERS
+══════════════════════════════════ */
+
+
+.filter-link.disabled {
+
+  color: #CFC7BD;
+
+  cursor: not-allowed;
+
+  background: transparent;
+
+}
+
+
+
+.filter-link.disabled:hover {
+
+  color: #CFC7BD;
+
+}
+
+
+
+
+
+
+
+/* ══════════════════════════════════
+   PRICE OPTIONS
+══════════════════════════════════ */
+
+
+.price-option {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 9px 20px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+
+  color: var(--charcoal);
+
+  transition:
+    color var(--transition),
+    background var(--transition);
+
+}
+
+
+
+.price-option:hover {
+
+  color: var(--gold);
+
+  background: var(--cream);
+
+}
+
+
+
+.price-option input {
+
+  width: 14px;
+
+  height: 14px;
+
+  accent-color: var(--espresso);
+
+}
+
+
+
+
+
+
+
+/* ══════════════════════════════════
+   CLEAR FILTER BUTTON
+══════════════════════════════════ */
+
+
+.btn-clear-filters {
+
+  width: calc(100% - 40px);
+
+  margin: 20px;
+
+  padding: 12px 20px;
+
+  border: 1px solid var(--espresso);
+
+  background: var(--espresso);
+
+  color: var(--white);
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  letter-spacing: .15em;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition),
+    color var(--transition);
+
+}
+
+
+
+.btn-clear-filters:hover {
+
+  background: transparent;
+
+  color: var(--espresso);
+
+}
+
+
+
+
+
+
+
+/* ══════════════════════════════════
+   MOBILE
+══════════════════════════════════ */
+
+
+@media(max-width:991px) {
+
+
+  .sidebar {
+
+    margin-bottom: 30px;
+
+  }
+
+
+}

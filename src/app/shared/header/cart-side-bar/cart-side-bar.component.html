@@ -1,227 +1,155 @@
 <!-- Overlay -->
-<div class="cart-overlay"></div>
+<div
+  class="cart-overlay"
+  [class.open]="showCart"
+  (click)="closeCart()">
+</div>
+
 
 <!-- Cart Sidebar -->
-<div class="cart-sidebar" *ngIf="!showCart">
+<div
+  class="cart-sidebar"
+  [class.open]="showCart">
 
-  <!-- Close icon -->
-  <button class="cart-close-btn" title="Close cart" (click)="closeCart()">
-    <i class="bi bi-x" (click)="closeCart()"></i>
+  <!-- Close -->
+  <button
+    class="cart-close-btn"
+    (click)="closeCart()">
+
+    <i class="bi bi-x"></i>
+
   </button>
 
-  <!-- Header Row: Item count + Subtotal -->
-  <div class="cart-top-row">
-    <p class="items-in-cart">4 Items in Cart</p>
-    <div class="subtotal-block">
-      <p class="subtotal-label">Cart Subtotal:</p>
-      <p class="subtotal-amount">R 5,030.00</p>
-    </div>
-  </div>
 
-  <!-- Checkout Button -->
-  <div class="checkout-wrap">
-    <button class="btn-checkout">
-      Proceed to Checkout
+  <!-- EMPTY CART -->
+
+  <div class="empty-cart" *ngIf="cartItems.length === 0">
+
+    <i class="bi bi-bag-x"></i>
+
+    <h3>Your cart is empty</h3>
+
+    <p>
+      Looks like you haven't added anything yet.
+    </p>
+
+    <button
+      class="continue-shopping"
+      routerLink="/shop"
+      (click)="closeCart()">
+
+      Continue Shopping
+
     </button>
+
   </div>
 
-  <!-- Cart Items -->
-  <div class="cart-item">
 
-    <!-- Product Image -->
-    <div class="item-img">
-      <img src="../../../assets/Screenshot 2025-08-12 050722.png" alt="Amouage Essences Discovery Set" />
-    </div>
 
-    <!-- Product Details -->
-    <div class="item-details">
+  <!-- CART ITEMS -->
 
-      <p class="item-name">
-        Amouage Essences Discovery Set 3x2ml
-        (Line 618, Remain, Sequence)
+  <ng-container *ngIf="cartItems.length > 0">
+
+    <div class="cart-top-row">
+
+      <p class="items-in-cart">
+        {{ cartItems.length }} Items in Cart
       </p>
 
-      <p class="item-price">
-        R 970.00
-      </p>
+      <div class="subtotal-block">
 
-      <div class="item-bottom-row">
+        <p class="subtotal-label">
+          Cart Subtotal:
+        </p>
 
-        <!-- Quantity -->
-        <div class="qty-box">
-
-          <button class="qty-btn">
-            <i class="bi bi-dash"></i>
-          </button>
-
-          <input type="text" value="1" class="qty-input-sm" readonly />
-
-          <button class="qty-btn">
-            <i class="bi bi-plus"></i>
-          </button>
-
-        </div>
-
-        <!-- Delete -->
-        <button class="icon-btn-sm remove-btn" title="Remove Item">
-
-          <i class="bi bi-trash"></i>
-
-        </button>
+        <p class="subtotal-amount">
+          R {{ subtotal }}
+        </p>
 
       </div>
 
     </div>
 
-  </div>
-  <!-- /cart-items -->
-    <!-- Cart Items -->
-  <div class="cart-item">
 
-    <!-- Product Image -->
-    <div class="item-img">
-      <img src="../../../assets/Screenshot 2025-08-12 050722.png" alt="Amouage Essences Discovery Set" />
+    <div class="checkout-wrap">
+
+      <button
+        class="btn-checkout"
+        (click)="goToCheckout()">
+
+        Proceed to Checkout
+
+      </button>
+
     </div>
 
-    <!-- Product Details -->
-    <div class="item-details">
 
-      <p class="item-name">
-        Amouage Essences Discovery Set 3x2ml
-        (Line 618, Remain, Sequence)
-      </p>
+    <div
+      class="cart-items">
 
-      <p class="item-price">
-        R 970.00
-      </p>
+      <div
+        class="cart-item"
+        *ngFor="let cart of cartItems">
 
-      <div class="item-bottom-row">
+        <div class="item-img">
 
-        <!-- Quantity -->
-        <div class="qty-box">
-
-          <button class="qty-btn">
-            <i class="bi bi-dash"></i>
-          </button>
-
-          <input type="text" value="1" class="qty-input-sm" readonly />
-
-          <button class="qty-btn">
-            <i class="bi bi-plus"></i>
-          </button>
+          <img [src]="cart.product.images[0]">
 
         </div>
 
-        <!-- Delete -->
-        <button class="icon-btn-sm remove-btn" title="Remove Item">
+        <div class="item-details">
 
-          <i class="bi bi-trash"></i>
+          <p class="item-name">
+            {{ cart.product.name }}
+          </p>
 
-        </button>
+          <p class="item-size">
+            Size: {{ cart.selectedSize.label }}
+          </p>
+
+          <p class="item-price">
+            R {{ cart.product.price }}
+          </p>
+
+          <div class="item-bottom-row">
+
+            <div class="qty-box">
+
+              <button
+                class="qty-btn"
+                (click)="decreaseQuantity(cart)">
+                <i class="bi bi-dash"></i>
+              </button>
+
+              <input
+                class="qty-input-sm"
+                [value]="cart.quantity"
+                readonly>
+
+              <button
+                class="qty-btn"
+                (click)="increaseQuantity(cart)">
+                <i class="bi bi-plus"></i>
+              </button>
+
+            </div>
+
+            <button
+              class="icon-btn-sm remove-btn"
+              (click)="removeItem(cart)">
+
+              <i class="bi bi-trash"></i>
+
+            </button>
+
+          </div>
+
+        </div>
 
       </div>
 
     </div>
 
-  </div>
-  <!-- /cart-items --> <!-- Cart Items -->
-  <div class="cart-item">
-
-    <!-- Product Image -->
-    <div class="item-img">
-      <img src="../../../assets/Screenshot 2025-08-12 050722.png" alt="Amouage Essences Discovery Set" />
-    </div>
-
-    <!-- Product Details -->
-    <div class="item-details">
-
-      <p class="item-name">
-        Amouage Essences Discovery Set 3x2ml
-        (Line 618, Remain, Sequence)
-      </p>
-
-      <p class="item-price">
-        R 970.00
-      </p>
-
-      <div class="item-bottom-row">
-
-        <!-- Quantity -->
-        <div class="qty-box">
-
-          <button class="qty-btn">
-            <i class="bi bi-dash"></i>
-          </button>
-
-          <input type="text" value="1" class="qty-input-sm" readonly />
-
-          <button class="qty-btn">
-            <i class="bi bi-plus"></i>
-          </button>
-
-        </div>
-
-        <!-- Delete -->
-        <button class="icon-btn-sm remove-btn" title="Remove Item">
-
-          <i class="bi bi-trash"></i>
-
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-  <!-- /cart-items --> <!-- Cart Items -->
-  <div class="cart-item">
-
-    <!-- Product Image -->
-    <div class="item-img">
-      <img src="../../../assets/Screenshot 2025-08-12 050722.png" alt="Amouage Essences Discovery Set" />
-    </div>
-
-    <!-- Product Details -->
-    <div class="item-details">
-
-      <p class="item-name">
-        Amouage Essences Discovery Set 3x2ml
-        (Line 618, Remain, Sequence)
-      </p>
-
-      <p class="item-price">
-        R 970.00
-      </p>
-
-      <div class="item-bottom-row">
-
-        <!-- Quantity -->
-        <div class="qty-box">
-
-          <button class="qty-btn">
-            <i class="bi bi-dash"></i>
-          </button>
-
-          <input type="text" value="1" class="qty-input-sm" readonly />
-
-          <button class="qty-btn">
-            <i class="bi bi-plus"></i>
-          </button>
-
-        </div>
-
-        <!-- Delete -->
-        <button class="icon-btn-sm remove-btn" title="Remove Item">
-
-          <i class="bi bi-trash"></i>
-
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-  <!-- /cart-items -->
+  </ng-container>
 
 </div>

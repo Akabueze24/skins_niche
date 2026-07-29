@@ -47,7 +47,7 @@
       <div class="header-actions">
 
         <!-- Account -->
-        <a routerLink="/account" title="My Account">
+        <a routerLink="/auth" title="My Account">
           <i class="bi bi-person"></i>
         </a>
 
@@ -56,7 +56,7 @@
 
           <i class="bi bi-heart"></i>
 
-          <span class="badge-count">0</span>
+          <span class="badge-count" *ngIf="wishlistCount > 0">{{wishlistCount}}</span>
 
         </a>
 
@@ -65,7 +65,11 @@
 
           <i class="bi bi-bag"></i>
 
-          <span class="badge-count">0</span>
+          <span class="badge-count" *ngIf="cartCount > 0">
+
+            {{ cartCount }}
+
+          </span>
 
         </a>
 
@@ -96,44 +100,69 @@
 
   <div class="container">
 
-   <form class="search-box">
+    <form class="search-box" (ngSubmit)="searchProducts()">
 
-    <input
-        type="text"
-        name="search"
-        class="search-panel-input"
-        placeholder="Search for products..."
-        [(ngModel)]="searchTerm"
-        (input)="onSearch()">
+      <input type="text" name="search" class="search-panel-input" placeholder="Search for products..."
+        [(ngModel)]="searchTerm" (input)="onSearchInput()">
 
-    <button type="button" class="search-submit">
+      <button type="submit" class="search-submit" (click)="onSearchInput()">
         <i class="bi bi-search"></i>
-    </button>
+      </button>
 
-    <div
-        class="search-suggestions"
-        *ngIf="searchTerm && suggestions.length">
+      <div class="search-suggestions" *ngIf="searchTerm.length">
 
-        <div
-            class="suggestion-item"
-            *ngFor="let product of suggestions">
+        <!-- Suggestions -->
+        <ng-container *ngIf="suggestions.length > 0; else noResults">
 
-            <img [src]="product.images[0]">
+          <div class="suggestion-item" *ngFor="let product of suggestions" (click)="selectSuggestion(product)">
+
+            <img [src]="product.images[0]" alt="{{ product.name }}">
 
             <div class="suggestion-info">
-                <p class="suggestion-name">{{product.name}}</p>
-                <small>{{product.brand}}</small>
+
+              <p class="suggestion-name">
+                {{ product.name }}
+              </p>
+
+              <small>
+                {{ product.brand }}
+              </small>
+
             </div>
 
-        </div>
+          </div>
 
-    </div>
+        </ng-container>
 
-</form>
+        <!-- No Results -->
+        <ng-template #noResults>
+
+          <div class="no-suggestions">
+
+            <i class="bi bi-search"></i>
+
+            <h6>No products found</h6>
+
+            <p>
+              We couldn't find anything matching
+              "<strong>{{ searchTerm }}</strong>".
+            </p>
+
+          </div>
+
+        </ng-template>
+
+      </div>
+
+    </form>
 
   </div>
 
 </div>
+
+<!-- ===========================
+        DESKTOP NAV
+=========================== -->
 
 <!-- ===========================
         DESKTOP NAV
@@ -145,12 +174,47 @@
 
     <ul class="nav-list">
 
-      <li><a routerLink="/newIn" class="nav-link">New In</a></li>
-      <li><a routerLink="/fragrance" class="nav-link">Fragrance</a></li>
-      <li><a routerLink="/make-up" class="nav-link">Make-up</a></li>
-      <li><a routerLink="/care" class="nav-link">Care</a></li>
-      <li><a routerLink="/hair-care" class="nav-link">Hair Care</a></li>
-      <li><a routerLink="/skin-exclusive" class="nav-link">Skin Exclusive</a></li>
+      <li>
+        <a [routerLink]="['/shop']" [queryParams]="{collections: 'new-arrivals'}" class="nav-link">
+          New In
+        </a>
+      </li>
+
+
+      <li>
+        <a [routerLink]="['/shop']" [queryParams]="{category: 'fragrance'}" class="nav-link">
+          Fragrance
+        </a>
+      </li>
+
+
+      <li>
+        <a [routerLink]="['/shop']" [queryParams]="{category: 'make-up'}" class="nav-link">
+          Make-up
+        </a>
+      </li>
+
+
+      <li>
+        <a [routerLink]="['/shop']" [queryParams]="{category: 'care'}" class="nav-link">
+          Care
+        </a>
+      </li>
+
+
+      <li>
+        <a [routerLink]="['/shop']" [queryParams]="{category: 'hair-care'}" class="nav-link">
+          Hair Care
+        </a>
+      </li>
+
+
+      <li>
+        <a [routerLink]="['/shop']" [queryParams]="{collections: 'skin-exclusive'}" class="nav-link">
+          Skin Exclusive
+        </a>
+      </li>
+
 
     </ul>
 
@@ -162,7 +226,7 @@
       MOBILE OFFCANVAS
 =========================== -->
 
-<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" data-bs-backdrop="true" data-bs-scroll="false">
 
   <div class="offcanvas-header">
 
@@ -179,17 +243,21 @@
 
     <ul class="mobile-nav-links">
 
-      <li><a routerLink="/newIn" data-bs-dismiss="offcanvas">New In</a></li>
+      <li><a [routerLink]="['/shop']" [queryParams]="{collections: 'new-arrivals'}" data-bs-dismiss="offcanvas">New
+          In</a></li>
 
-      <li><a routerLink="/fragrance" data-bs-dismiss="offcanvas">Fragrance</a></li>
+      <li><a [routerLink]="['/shop']" [queryParams]="{category:'fragrance'}" data-bs-dismiss="offcanvas">Fragrance</a>
+      </li>
 
-      <li><a routerLink="/make-up" data-bs-dismiss="offcanvas">Make-up</a></li>
+      <li><a [routerLink]="['/shop']" [queryParams]="{category:'make-up'}" data-bs-dismiss="offcanvas">Make-up</a></li>
 
-      <li><a routerLink="/care" data-bs-dismiss="offcanvas">Care</a></li>
+      <li><a [routerLink]="['/shop']" [queryParams]="{category:'care'}" data-bs-dismiss="offcanvas">Care</a></li>
 
-      <li><a routerLink="/hair-care" data-bs-dismiss="offcanvas">Hair Care</a></li>
+      <li><a [routerLink]="['/shop']" [queryParams]="{category:'hair-care'}" data-bs-dismiss="offcanvas">Hair Care</a>
+      </li>
 
-      <li><a routerLink="/skin-exclusive" data-bs-dismiss="offcanvas">Skin Exclusive</a></li>
+      <li><a [routerLink]="['/shop']" [queryParams]="{collections:'skin-exclusive'}" data-bs-dismiss="offcanvas">Skin
+          Exclusive</a></li>
 
       <li class="mobile-divider"></li>
 
@@ -227,4 +295,4 @@
 
 </div>
 
-<app-cart-side-bar *ngIf="showCart"></app-cart-side-bar>
+<app-cart-side-bar></app-cart-side-bar>

@@ -1,0 +1,155 @@
+/* ==============================
+   ACTIVE FILTERS
+============================== */
+
+.active-filter-bar {
+
+  display:flex;
+
+  align-items:center;
+
+  flex-wrap:wrap;
+
+  gap:10px;
+
+  background:var(--white);
+
+  border:1px solid var(--border);
+
+  padding:15px 20px;
+
+  margin-bottom:24px;
+
+}
+
+
+
+.filter-title {
+
+  font-size:11px;
+
+  font-weight:600;
+
+  letter-spacing:.15em;
+
+  text-transform:uppercase;
+
+  color:var(--espresso);
+
+  margin-right:5px;
+
+}
+
+
+
+
+
+/* FILTER TAGS */
+
+.active-filter-bar button {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  border:1px solid var(--border);
+
+  background:var(--cream);
+
+  color:var(--charcoal);
+
+  padding:7px 12px;
+
+  font-size:12px;
+
+  cursor:pointer;
+
+  transition:
+
+  background .3s ease,
+
+  color .3s ease,
+
+  border-color .3s ease;
+
+}
+
+
+
+.active-filter-bar button:hover {
+
+  background:var(--espresso);
+
+  color:var(--white);
+
+  border-color:var(--espresso);
+
+}
+
+
+
+
+
+/* REMOVE ICON */
+
+.active-filter-bar button i {
+
+  font-size:12px;
+
+}
+
+
+
+
+
+/* CLEAR ALL BUTTON */
+
+.clear-btn {
+
+  margin-left:auto;
+
+  background:var(--espresso)!important;
+
+  color:var(--white)!important;
+
+  border-color:var(--espresso)!important;
+
+}
+
+
+
+.clear-btn:hover {
+
+  background:var(--charcoal)!important;
+
+}
+
+
+
+
+
+/* MOBILE */
+
+@media(max-width:767px){
+
+
+  .active-filter-bar {
+
+    align-items:flex-start;
+
+    flex-direction:column;
+
+  }
+
+
+
+  .clear-btn {
+
+    margin-left:0;
+
+  }
+
+
+}

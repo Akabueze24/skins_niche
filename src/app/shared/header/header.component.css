@@ -534,7 +534,7 @@
 
     box-shadow:0 20px 40px rgba(0,0,0,.08);
 
-    z-index:99999;
+    z-index:999;
 
     max-height:350px;
 
@@ -623,4 +623,30 @@
   text-align: center;
   color: #777;
   font-size: 14px;
+}
+
+.no-suggestions{
+    padding: 35px 20px;
+    text-align: center;
+    color: #777;
+}
+
+.no-suggestions i{
+    font-size: 2rem;
+    color: #ccc;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.no-suggestions h6{
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.no-suggestions p{
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
 }

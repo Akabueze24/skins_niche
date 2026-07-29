@@ -1,0 +1,70 @@
+<div class="product-card" [routerLink]="['/product-view', product.slug]">
+
+
+    <div class="card-img-wrap">
+
+        <img [src]="product.images[0]" class="img-fluid w-100 product-image" [alt]="product.name">
+
+
+        <div class="card-actions">
+
+
+            <button class="action-btn" (click)="$event.stopPropagation()" (click)="toggleWishlist()">
+
+                <i class="bi" [class.bi-heart]="!isInWishlist()" [class.bi-heart-fill]="isInWishlist()">
+                </i>
+
+            </button>
+
+
+
+            <a [routerLink]="['/product-view', product.slug]" class="action-btn" title="Quick View"
+                (click)="$event.stopPropagation()">
+
+                <i class="bi bi-eye"></i>
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <div class="card-body">
+
+
+        <p class="card-brand">
+            {{product.brand}}
+        </p>
+
+
+        <p class="card-name">
+            {{product.name}}
+        </p>
+
+
+        <p class="card-price">
+            R{{product.price}}
+        </p>
+
+
+
+        <button class="btn-add-cart" (click)="$event.stopPropagation()" (click)="addToCart()">
+
+
+            <i class="bi bi-bag-plus"></i>
+
+            Add to Cart
+
+
+        </button>
+
+
+    </div>
+
+
+</div>

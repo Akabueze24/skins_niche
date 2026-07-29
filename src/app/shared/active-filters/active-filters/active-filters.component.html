@@ -1,0 +1,64 @@
+<div class="active-filter-bar">
+
+
+  <span class="filter-title">
+    Filters:
+  </span>
+
+
+
+  <button 
+    *ngIf="filters.category"
+    (click)="removeFilter('category')"
+  >
+
+    {{formatLabel(filters.category)}}
+
+    <i class="bi bi-x"></i>
+
+  </button>
+
+
+
+
+  <button 
+    *ngIf="filters.brand"
+    (click)="removeFilter('brand')"
+  >
+
+    {{formatLabel(filters.brand)}}
+
+    <i class="bi bi-x"></i>
+
+  </button>
+
+
+
+
+
+  <button 
+    *ngIf="filters.price"
+    (click)="removeFilter('price')"
+  >
+
+     {{formatPrice(filters.price)}}
+
+    <i class="bi bi-x"></i>
+
+  </button>
+
+
+
+
+
+  <button 
+    class="clear-btn"
+    (click)="clearAll()"
+  >
+
+    Clear All
+
+  </button>
+
+
+</div>

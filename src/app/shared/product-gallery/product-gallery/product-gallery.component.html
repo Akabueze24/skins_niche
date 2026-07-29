@@ -1,0 +1,22 @@
+ <div class="image-layout" *ngIf="product">
+
+          <!-- Thumbnails -->
+          <div class="thumbnails">
+            <div class="thumb" *ngFor="let image of product.images; let i = index"
+              [class.active]="selectedImageIndex === i" (click)="selectImage(i)">
+              <img [src]="image" alt="Product view 1" />
+            </div>
+
+          </div>
+
+          <!-- Main Image Slider -->
+          <div class="main-image">
+            <div class="owl-carousel owl-theme" id="main-product-slider">
+              <div class="main-slide-item" *ngFor="let images of product.images">
+                <img [src]="images" alt="Bal d'Afrique Eau de Parfum" />
+              </div>
+
+            </div>
+          </div>
+
+        </div>

@@ -1,1 +1,14 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --cream: #FAF8F4;
+  --sand: #EDE8DF;
+  --stone: #C9BFB0;
+  --espresso: #2C1F14;
+  --charcoal: #3A3530;
+  --muted: #7A716A;
+  --gold: #B89B72;
+  --gold-light: #D4BA8A;
+  --white: #FFFFFF;
+  --border: #E8E2D9;
+  --transition: .35s ease;
+}
