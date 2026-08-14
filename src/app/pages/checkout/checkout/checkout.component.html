@@ -1,0 +1,708 @@
+<!-- ══════════════════════════════════
+     BREADCRUMB
+══════════════════════════════════ -->
+<section class="breadcrumb-section">
+    <div class="container">
+        <nav class="breadcrumb-nav">
+            <a href="/home">Home</a>
+            <span class="bc-divider"><i class="bi bi-chevron-right"></i></span>
+            <span class="bc-active">Checkout</span>
+        </nav>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PROGRESS INDICATOR
+══════════════════════════════════ -->
+<section class="progress-section">
+    <div class="container">
+        <div class="progress-steps">
+
+            <div class="progress-step completed">
+                <div class="step-circle">
+                    <i class="bi bi-check"></i>
+                </div>
+                <p class="step-label">Cart</p>
+            </div>
+
+            <div class="progress-line completed"></div>
+
+            <div class="progress-step active">
+                <div class="step-circle">2</div>
+                <p class="step-label">Checkout</p>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+                <div class="step-circle">3</div>
+                <p class="step-label">Confirmation</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE HEADER
+══════════════════════════════════ -->
+<section class="checkout-header">
+    <div class="container">
+        <p class="section-label">Almost There</p>
+        <div class="divider-line"></div>
+        <h1 class="checkout-title">Checkout</h1>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CHECKOUT MAIN
+══════════════════════════════════ -->
+<section class="checkout-section">
+    <div class="container">
+        <div class="checkout-layout">
+
+            <!-- ── LEFT: FORM ── -->
+            <div class="checkout-left">
+
+                <!-- Shipping Form -->
+                <div class="form-block">
+                    <h2 class="block-title">
+                        <i class="bi bi-truck"></i>
+                        Shipping Information
+                    </h2>
+
+                    <form class="checkout-form" [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="first-name">
+                                    First Name <span class="required">*</span>
+                                </label>
+                                <input type="text" id="first-name" name="first_name" class="form-input"
+                                    placeholder="Enter first name" formControlName="firstName" />
+
+                                <small class="error-message" *ngIf="checkoutForm.get('firstName')?.touched">
+
+                                    <span *ngIf="checkoutForm.get('firstName')?.hasError('required')">
+                                        First name is required.
+                                    </span>
+
+                                    <span *ngIf="checkoutForm.get('firstName')?.hasError('minlength')">
+                                        First name must be at least 2 characters.
+                                    </span>
+
+                                    <span *ngIf="checkoutForm.get('firstName')?.hasError('pattern')">
+                                        First name can only contain letters.
+                                    </span>
+
+                                </small>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="last-name">
+                                    Last Name <span class="required">*</span>
+                                </label>
+                                <input type="text" id="last-name" name="last_name" class="form-input"
+                                    placeholder="Enter last name" formControlName="lastName" />
+
+                                <small class="error-message" *ngIf="checkoutForm.get('lastName')?.touched">
+
+                                    <span *ngIf="checkoutForm.get('lastName')?.hasError('required')">
+                                        Last name is required.
+                                    </span>
+
+                                    <span *ngIf="checkoutForm.get('lastName')?.hasError('minlength')">
+                                        Last name must be at least 2 characters.
+                                    </span>
+
+                                    <span *ngIf="checkoutForm.get('lastName')?.hasError('pattern')">
+                                        Last name can only contain letters.
+                                    </span>
+
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">
+                                Email Address <span class="required">*</span>
+                            </label>
+                            <input type="email" id="email" name="email" class="form-input"
+                                placeholder="Enter your email" formControlName="email" />
+
+                            <small class="error-message" *ngIf="checkoutForm.get('email')?.touched">
+
+                                <span *ngIf="checkoutForm.get('email')?.hasError('required')">
+                                    Email is required.
+                                </span>
+
+                                <span *ngIf="checkoutForm.get('email')?.hasError('email')">
+                                    Enter a valid email address.
+                                </span>
+
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="phone">
+                                Phone Number <span class="required">*</span>
+                            </label>
+                            <input type="tel" id="phone" name="phone" class="form-input"
+                                placeholder="Enter your phone number" formControlName="phone" inputmode="numeric"
+                                maxlength="15" />
+
+                            <small class="error-message" *ngIf="checkoutForm.get('phone')?.touched">
+
+                                <span *ngIf="checkoutForm.get('phone')?.hasError('required')">
+                                    Phone number is required.
+                                </span>
+
+                                <span *ngIf="checkoutForm.get('phone')?.hasError('pattern')">
+                                    Phone number can only contain numbers.
+                                </span>
+
+                                <span *ngIf="checkoutForm.get('phone')?.hasError('minlength')">
+                                    Phone number is too short.
+                                </span>
+
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="address">
+                                Street Address <span class="required">*</span>
+                            </label>
+                            <input type="text" id="address" name="address" class="form-input"
+                                placeholder="Enter your street address" formControlName="address" />
+
+                            <small class="error-message" *ngIf="checkoutForm.get('address')?.touched">
+
+                                <span *ngIf="checkoutForm.get('address')?.hasError('required')">
+                                    Address is required.
+                                </span>
+
+                                <span *ngIf="checkoutForm.get('address')?.hasError('minlength')">
+                                    Address is too short.
+                                </span>
+
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="apartment">
+                                Apartment / Suite / Unit
+                            </label>
+                            <input type="text" id="apartment" name="apartment" class="form-input" placeholder="Optional"
+                                formControlName="apartment" />
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="city">
+                                    City <span class="required">*</span>
+                                </label>
+                                <input type="text" id="city" name="city" class="form-input"
+                                    placeholder="Enter your city" formControlName="city" />
+
+                                <small class="error-message" *ngIf="checkoutForm.get('city')?.touched">
+
+                                    <span *ngIf="checkoutForm.get('city')?.hasError('required')">
+                                        City is required.
+                                    </span>
+
+                                    <span *ngIf="checkoutForm.get('city')?.hasError('minlength')">
+                                        City name is too short.
+                                    </span>
+
+                                    <span *ngIf="checkoutForm.get('city')?.hasError('pattern')">
+                                        City can only contain letters.
+                                    </span>
+
+                                </small>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="postal">
+                                    Postal Code <span class="required">*</span>
+                                </label>
+                                <input type="text" id="postal" name="postal_code" class="form-input"
+                                    placeholder="Postal code" formControlName="postalCode" />
+
+                                <small class="error-message" *ngIf="checkoutForm.get('postalCode')?.touched">
+
+                                    <span *ngIf="checkoutForm.get('postalCode')?.hasError('required')">
+                                        Postal code is required.
+                                    </span>
+
+                                    <span *ngIf="checkoutForm.get('postalCode')?.hasError('minlength')">
+                                        Postal code is too short.
+                                    </span>
+
+                                </small>
+
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="province">
+                                    Province <span class="required">*</span>
+                                </label>
+                                <select id="province" name="province" class="form-select" formControlName="province">
+                                    <option value="" disabled>Select province</option>
+                                    <option>Gauteng</option>
+                                    <option>Western Cape</option>
+                                    <option>KwaZulu-Natal</option>
+                                    <option>Eastern Cape</option>
+                                    <option>Limpopo</option>
+                                    <option>Mpumalanga</option>
+                                    <option>North West</option>
+                                    <option>Free State</option>
+                                    <option>Northern Cape</option>
+                                </select>
+
+                                <small class="error-message" *ngIf="checkoutForm.get('province')?.touched">
+
+                                    <span *ngIf="checkoutForm.get('province')?.hasError('required')">
+                                        Please select a province.
+                                    </span>
+
+                                </small>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="country">
+                                    Country <span class="required">*</span>
+                                </label>
+                                <select id="country" name="country" class="form-select" formControlName="country">
+                                    <option value="" disabled>Select country</option>
+                                    <option>South Africa</option>
+                                    <option>Nigeria</option>
+                                    <option>Ghana</option>
+                                    <option>Kenya</option>
+                                    <option>United Kingdom</option>
+                                    <option>United States</option>
+                                    <option>Australia</option>
+                                    <option>Other</option>
+                                </select>
+
+                                <small class="error-message" *ngIf="checkoutForm.get('country')?.touched">
+
+                                    <span *ngIf="checkoutForm.get('country')?.hasError('required')">
+                                        Please select a country.
+                                    </span>
+
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="notes">Order Notes</label>
+                            <textarea id="notes" name="notes" class="form-textarea" formControlName="notes"
+                                placeholder="Special instructions for your order (optional)" rows="3"></textarea>
+                        </div>
+
+                        <!-- ══ PAYMENT SECTION ══ -->
+                        <!-- ══════════════════════════════════
+     PAYMENT SECTION
+══════════════════════════════════ -->
+                        <div class="form-block">
+
+                            <h2 class="block-title">
+                                <i class="bi bi-shield-lock"></i>
+                                Payment Method
+                            </h2>
+
+                            <div class="payment-options">
+
+                                <!-- Paystack -->
+                                <label class="payment-option">
+
+                                    <input type="radio" value="paystack" formControlName="paymentMethod">
+
+                                    <div class="payment-option-inner">
+
+                                        <div class="payment-logo-wrap">
+                                            <svg viewBox="0 0 120 40" class="paystack-logo">
+                                                <rect width="120" height="40" rx="4" fill="#011B33" />
+                                                <text x="10" y="26" fill="#00C3F7" font-size="16"
+                                                    font-weight="bold">Pay</text>
+                                                <text x="40" y="26" fill="#fff" font-size="16"
+                                                    font-weight="bold">stack</text>
+                                            </svg>
+                                        </div>
+
+                                        <div class="payment-text">
+                                            <p class="payment-name">Paystack</p>
+                                            <p class="payment-desc">
+                                                Pay securely via Paystack
+                                            </p>
+                                        </div>
+
+                                        <span class="recommended-badge">
+                                            Recommended
+                                        </span>
+
+                                        <div class="selected-check">
+                                            <i class="bi bi-check"></i>
+                                        </div>
+
+                                    </div>
+
+                                </label>
+
+
+                                <!-- Card -->
+
+                                <label class="payment-option">
+
+                                    <input type="radio" value="card" formControlName="paymentMethod">
+
+                                    <div class="payment-option-inner">
+
+                                        <div class="card-logos">
+
+                                            <!-- Visa -->
+                                            <svg viewBox="0 0 60 40" class="brand-logo-svg">
+                                                <rect width="60" height="40" rx="4" fill="#1A1F71" />
+                                                <text x="8" y="27" fill="#fff" font-size="18" font-weight="bold">
+                                                    VISA
+                                                </text>
+                                            </svg>
+
+                                            <!-- Mastercard -->
+                                            <svg viewBox="0 0 60 40" class="brand-logo-svg">
+                                                <rect width="60" height="40" rx="4" fill="#252525" />
+                                                <circle cx="22" cy="20" r="12" fill="#EB001B" />
+                                                <circle cx="38" cy="20" r="12" fill="#F79E1B" />
+                                                <path d="M30 10.5 a12 12 0 0 1 0 19 a12 12 0 0 1 0-19z"
+                                                    fill="#FF5F00" />
+                                            </svg>
+
+                                            <!-- Amex -->
+                                            <svg viewBox="0 0 60 40" class="brand-logo-svg">
+                                                <rect width="60" height="40" rx="4" fill="#2E77BC" />
+                                                <text x="5" y="27" fill="#fff" font-size="11" font-weight="bold">
+                                                    AMEX
+                                                </text>
+                                            </svg>
+
+                                        </div>
+
+                                        <div class="payment-text">
+                                            <p class="payment-name">
+                                                Credit / Debit Card
+                                            </p>
+
+                                            <p class="payment-desc">
+                                                Visa, Mastercard & Amex
+                                            </p>
+                                        </div>
+
+                                        <div class="selected-check">
+                                            <i class="bi bi-check"></i>
+                                        </div>
+
+                                    </div>
+
+                                </label>
+
+
+                                <!-- Card Fields -->
+
+                                <div class="card-fields" *ngIf="checkoutForm.get('paymentMethod')?.value === 'card'">
+
+                                    <div class="form-group">
+
+                                        <label class="form-label">
+                                            Card Number
+                                        </label>
+
+                                        <input type="text" class="form-input" formControlName="cardNumber"
+                                            placeholder="1234 5678 9012 3456">
+
+                                        <small class="error-message" *ngIf="checkoutForm.get('cardNumber')?.touched">
+
+                                            <span *ngIf="checkoutForm.get('cardNumber')?.hasError('required')">
+                                                Card number is required.
+                                            </span>
+
+                                            <span *ngIf="checkoutForm.get('cardNumber')?.hasError('pattern')">
+                                                Card number must contain exactly 16 digits.
+                                            </span>
+
+                                        </small>
+
+                                    </div>
+
+                                    <div class="form-row">
+
+                                        <div class="form-group">
+
+                                            <label class="form-label">
+                                                Expiry Date
+                                            </label>
+
+                                            <input type="text" class="form-input" formControlName="expiryDate"
+                                                placeholder="MM/YY">
+
+                                            <small class="error-message"
+                                                *ngIf="checkoutForm.get('expiryDate')?.touched">
+
+                                                <span *ngIf="checkoutForm.get('expiryDate')?.hasError('required')">
+                                                    Expiry date is required.
+                                                </span>
+
+                                                <span *ngIf="checkoutForm.get('expiryDate')?.hasError('pattern')">
+                                                    Enter a valid expiry date (MM/YY).
+                                                </span>
+
+                                            </small>
+
+                                        </div>
+
+                                        <div class="form-group">
+
+                                            <label class="form-label">
+                                                CVV
+                                            </label>
+
+                                            <input type="text" class="form-input" formControlName="cvv"
+                                                placeholder="123">
+
+                                            <small class="error-message" *ngIf="checkoutForm.get('cvv')?.touched">
+
+                                                <span *ngIf="checkoutForm.get('cvv')?.hasError('required')">
+                                                    CVV is required.
+                                                </span>
+
+                                                <span *ngIf="checkoutForm.get('cvv')?.hasError('pattern')">
+                                                    CVV must contain 3 or 4 digits.
+                                                </span>
+
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label class="form-label">
+                                            Name on Card
+                                        </label>
+
+                                        <input type="text" class="form-input" formControlName="cardName"
+                                            placeholder="Name on card">
+
+                                        <small class="error-message" *ngIf="checkoutForm.get('cardName')?.touched">
+
+                                            <span *ngIf="checkoutForm.get('cardName')?.hasError('required')">
+                                                Name is required.
+                                            </span>
+
+                                            <span *ngIf="checkoutForm.get('cardName')?.hasError('minlength')">
+                                                Card name must be at least 2 characters.
+                                            </span>
+
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Bank Transfer -->
+
+                                <label class="payment-option">
+
+                                    <input type="radio" value="bank_transfer" formControlName="paymentMethod">
+
+                                    <div class="payment-option-inner">
+
+                                        <div class="payment-icon-wrap">
+                                            <i class="bi bi-bank2"></i>
+                                        </div>
+
+                                        <div class="payment-text">
+                                            <p class="payment-name">
+                                                Bank Transfer
+                                            </p>
+
+                                            <p class="payment-desc">
+                                                Direct EFT payment
+                                            </p>
+                                        </div>
+
+                                        <div class="selected-check">
+                                            <i class="bi bi-check"></i>
+                                        </div>
+
+                                    </div>
+
+                                </label>
+
+
+                                <!-- Cash on Delivery -->
+
+                                <label class="payment-option">
+
+                                    <input type="radio" value="cash_on_delivery" formControlName="paymentMethod">
+
+                                    <div class="payment-option-inner">
+
+                                        <div class="payment-icon-wrap">
+                                            <i class="bi bi-cash-stack"></i>
+                                        </div>
+
+                                        <div class="payment-text">
+                                            <p class="payment-name">
+                                                Cash on Delivery
+                                            </p>
+
+                                            <p class="payment-desc">
+                                                Pay when your order arrives
+                                            </p>
+                                        </div>
+
+                                        <div class="selected-check">
+                                            <i class="bi bi-check"></i>
+                                        </div>
+
+                                    </div>
+
+                                </label>
+
+                            </div>
+
+                            <button type="submit" class="btn-place-order" [disabled]="checkoutForm.invalid">
+
+                                <i class="bi bi-lock-fill"></i>
+                                Place Order Securely
+
+                            </button>
+
+                            <p class="secure-note">
+                                <i class="bi bi-shield-check"></i>
+                                Your payment is SSL encrypted and 100% secure.
+                            </p>
+
+                        </div>
+
+                    </form>
+                </div>
+
+
+
+            </div>
+            <!-- /checkout-left -->
+
+            <!-- ── RIGHT: ORDER SUMMARY ── -->
+            <div class="checkout-right">
+                <div class="order-summary">
+
+                    <h2 class="summary-title">Order Summary</h2>
+
+                    <!-- Items -->
+                    <div class="summary-items">
+
+                        <div class="summary-item" *ngFor="let item of cartItems">
+
+                            <div class="summary-img">
+                                <img [src]="item.product.images[0]" [alt]="item.product.name">
+                            </div>
+
+
+                            <div class="summary-item-info">
+
+                                <p class="summary-item-name">
+                                    {{item.product.name}}
+                                </p>
+
+
+                                <p class="summary-item-sub">
+                                    {{item.selectedSize.label}}
+                                </p>
+
+
+                                <p class="summary-item-qty">
+                                    Qty: {{item.quantity}}
+                                </p>
+
+
+                                <p class="summary-item-unit-price">
+                                    Price: ₦{{item.product.price}}
+                                </p>
+
+                            </div>
+
+
+                            <p class="summary-item-price">
+
+                                ₦{{item.product.price * item.quantity}}
+
+                            </p>
+
+                        </div>
+
+
+
+                    </div>
+
+                    <!-- Promo Code -->
+                    <div class="promo-wrap">
+                        <button class="promo-toggle" (click)="togglePromo()">
+                            <i class="bi bi-tag"></i>
+                            Add a promo or gift code
+                            <i class="bi bi-chevron-down promo-chevron" id="promo-chevron"
+                                [class.bi-chevron-down]="!promoOpen" [class.bi-chevron-up]="promoOpen"></i>
+                        </button>
+                        <div class="promo-fields" [class.collapsed]="!promoOpen" id="promo-fields">
+                            <div class="promo-row">
+                                <input type="text" class="promo-input" placeholder="Enter promo code" />
+                                <button class="promo-btn">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Totals -->
+                    <div class="summary-totals">
+                        <div class="totals-row">
+                            <span class="totals-label">Subtotal</span>
+                            <span class="totals-value">R {{subtotal}}</span>
+                        </div>
+                        <div class="totals-row">
+                            <span class="totals-label">Shipping</span>
+                            <span class="totals-value">R {{shipping}}</span>
+                        </div>
+                        <div class="totals-row">
+                            <span class="totals-label">Discount</span>
+                            <span class="totals-value discount">— R {{discount}}</span>
+                        </div>
+                        <div class="totals-divider"></div>
+                        <div class="totals-row total-row">
+                            <span class="totals-label total-label">Total</span>
+                            <span class="totals-value total-value">R{{total}}</span>
+                        </div>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="trust-badges">
+                        <div class="trust-badge">
+                            <i class="bi bi-truck"></i>
+                            <span>Free shipping on orders over R1,000</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            <span>Easy 30-day returns on all orders</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="bi bi-shield-check"></i>
+                            <span>Secure SSL encrypted checkout</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

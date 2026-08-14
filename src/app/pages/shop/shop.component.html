@@ -1,0 +1,218 @@
+<!-- ══════════════════════════════════
+     BREADCRUMB
+══════════════════════════════════ -->
+<section class="breadcrumb-section">
+    <div class="container">
+        <nav class="breadcrumb-nav">
+            <a href="/home">Home</a>
+            <span class="bc-divider">
+                <i class="bi bi-chevron-right"></i>
+            </span>
+            <span class="bc-active">Products</span>
+        </nav>
+    </div>
+</section>
+
+
+
+<!-- ══════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════ -->
+<section class="main-content">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- Sidebar -->
+            <div class="col-lg-3 col-md-4  desktop-filter">
+                <app-product-filter-sidebar></app-product-filter-sidebar>
+            </div>
+
+            <!-- Products -->
+            <div class="col-lg-9 col-md-8">
+                <button class="mobile-filter-btn" (click)="toggleFilter()">
+
+                    <i class="bi bi-funnel"></i>
+
+                    Filters
+
+                </button>
+                <!-- Toolbar -->
+                <div class="toolbar" *ngIf="!loading && products.length > 0">
+
+                    <div class="toolbar-left">
+                        <span class="product-count">
+                            Showing {{ startProduct }}–{{ endProduct }}
+                            of {{ products.length }} products
+                        </span>
+                    </div>
+
+                    <div class="toolbar-right">
+
+                        <label class="sort-label">
+                            Sort By
+                        </label>
+
+                        <select class="sort-select" (change)="selectSort($event)" [value]="selectedSort">
+
+                            <option value="">Sort By</option>
+
+                            <option value="newest">
+                                Newest
+                            </option>
+
+                            <option value="price-low">
+                                Price: Low to High
+                            </option>
+
+                            <option value="price-high">
+                                Price: High to Low
+                            </option>
+
+                            <option value="name-a-z">
+                                Name: A to Z
+                            </option>
+
+                            <option value="name-z-a">
+                                Name: Z to A
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Active Filters -->
+                <app-active-filters *ngIf="!loading && products.length > 0">
+                </app-active-filters>
+
+
+                <!-- Loading Skeleton -->
+                <div class="skeleton-grid" *ngIf="loading">
+
+                    <div class="skeleton-card" *ngFor="let item of [1,2,3,4,5,6,7,8]">
+                    </div>
+
+                </div>
+
+
+                <!-- Product Grid -->
+                <div class="product-grid" *ngIf="!loading && products.length > 0">
+
+                    <app-product-card *ngFor="let product of paginatedProducts" [product]="product">
+                    </app-product-card>
+
+                </div>
+
+
+                <!-- Empty State -->
+                <div class="no-results" *ngIf="!loading && products.length === 0">
+
+                    <i class="bi bi-search"></i>
+
+                    <h3>No products found</h3>
+
+                    <p>
+                        We couldn't find any products matching your search or selected filters.
+                    </p>
+
+                    <button class="btn-clear-filters" (click)="clearFilters()">
+
+                        View All Products
+
+                    </button>
+
+                </div>
+
+
+                <!-- Pagination -->
+                <div class="pagination-wrap" *ngIf="!loading && totalPages > 1">
+
+                    <nav>
+
+                        <ul class="pagination-list">
+
+                            <!-- Previous -->
+                            <li>
+
+                                <a class="page-btn" [class.disabled]="currentPage === 1" (click)="previousPage()">
+
+                                    <i class="bi bi-chevron-left"></i>
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Page Numbers -->
+                            <li *ngFor="let page of pages">
+
+                                <a class="page-btn" [class.active]="page === currentPage" (click)="goToPage(page)">
+
+                                    {{ page }}
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Next -->
+                            <li>
+
+                                <a class="page-btn" [class.disabled]="currentPage === totalPages" (click)="nextPage()">
+
+                                    <i class="bi bi-chevron-right"></i>
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </nav>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Mobile Filter Overlay -->
+
+    <div class="filter-overlay" *ngIf="filterOpen" (click)="closeFilter()">
+    </div>
+
+
+
+    <!-- Mobile Filter Drawer -->
+
+    <div class="filter-drawer" [class.open]="filterOpen">
+
+
+        <div class="drawer-header">
+
+            <h3>
+                Filters
+            </h3>
+
+
+            <button class="drawer-close" (click)="closeFilter()">
+
+                <i class="bi bi-x"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <app-product-filter-sidebar (filterSelected)="closeFilter()">
+        </app-product-filter-sidebar>
+
+
+    </div>
+</section>

@@ -1,0 +1,134 @@
+<!-- ══════════════════════════════════
+     BREADCRUMB
+══════════════════════════════════ -->
+<section class="breadcrumb-section">
+  <div class="container">
+    <nav class="breadcrumb-nav">
+      <a href="/home">Home</a>
+      <span class="bc-divider"><i class="bi bi-chevron-right"></i></span>
+      <a routerLink="/shop">{{product?.category}}</a>
+      <span class="bc-divider"><i class="bi bi-chevron-right"></i></span>
+      <span class="bc-active">{{product?.name}}</span>
+    </nav>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PRODUCT SECTION
+══════════════════════════════════ -->
+<section class="product-section">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- ── LEFT: THUMBNAILS + MAIN IMAGE SLIDER ── -->
+      <div class="col-lg-7">
+       <app-product-gallery [product]="product"></app-product-gallery>
+      </div>
+
+      <!-- ── RIGHT: PRODUCT INFO ── -->
+      <div class="col-lg-5" *ngIf="product as currentProduct">
+        <div class="product-info">
+
+          <p class="info-brand">{{currentProduct?.brand}}</p>
+          <h1 class="info-name">{{currentProduct.name}}</h1>
+          <p class="info-price">R {{currentProduct.price}}</p>
+          <p class="info-desc">
+            {{currentProduct.ingredients}}
+          </p>
+
+          <div class="info-divider"></div>
+
+          <div class="size-section">
+            <p class="section-label">Size</p>
+            <div class="size-options">
+              <button class="size-btn active" *ngFor="let size of currentProduct.size"
+                [class.active]="selectedSize === size" (click)="selectSize(size)">{{size.label}}</button>
+
+            </div>
+          </div>
+
+          <div class="info-divider"></div>
+
+          <div class="purchase-row">
+            <div class="quantity-wrap">
+              <button class="qty-btn" id="qty-minus" (click)="decreaseQuantity()">
+                <i class="bi bi-dash"></i>
+              </button>
+              <input type="number" class="qty-input" id="qty-input" [class.qty-input]="true" [value]="quantity"
+                readonly />
+              <button class="qty-btn" id="qty-plus" (click)="increaseQuantity()">
+                <i class="bi bi-plus"></i>
+              </button>
+            </div>
+
+            <button class="btn-cart" (click)="addToCart()">
+              <i class="bi bi-bag-plus"></i> Add to Cart
+            </button>
+          </div>
+
+          <button class="btn-wishlist" (click)="toggleWishlist(currentProduct)">
+            <i class="bi bi-heart" [class.bi-heart]="!isInWishlist(currentProduct.id)"
+              [class.bi-heart-fill]="isInWishlist(currentProduct.id)"></i> Add to Wishlist
+          </button>
+
+          <div class="info-divider"></div>
+
+          <div class="accordion-wrap">
+
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>Description</span>
+                <i class="bi bi-plus" id="desc-icon"></i>
+              </div>
+              <div class="accordion-body" id="desc">
+                <p>
+                  {{currentProduct.description}}
+                </p>
+              </div>
+            </div>
+
+            <!-- <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion('delivery')">
+                <span>Delivery &amp; Returns</span>
+                <i class="bi bi-plus" id="delivery-icon"></i>
+              </div>
+              <div class="accordion-body collapsed" id="delivery">
+                <p>
+                  We offer standard delivery (3–5 working days) and express
+                  delivery (1–2 working days). Free standard delivery on
+                  orders over R1,000. Returns are accepted within 30 days of
+                  purchase for unused, unopened products in original packaging.
+                </p>
+              </div>
+            </div> -->
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     YOU MAY ALSO LIKE
+══════════════════════════════════ -->
+<section class="new-in-section">
+  <div class="container">
+    <div class="new-in-header">
+
+      <div class="divider-line"></div>
+      <h2>YOU MAY ALSO LIKE</h2>
+
+      <a routerLink="/shop" [queryParams]="{ collection: 'best-sellers' }" class="btn-skins">
+
+        Shop Now
+
+      </a>
+    </div>
+
+    <!-- Owl Carousel -->
+    <app-sliders [products]="featuredProduct"></app-sliders>
+  </div>
+</section>

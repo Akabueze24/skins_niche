@@ -1,0 +1,379 @@
+<!-- ══════════════════════════════════
+     HERO BANNER
+══════════════════════════════════ -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container py-5">
+        <div class="hero-content">
+            <p class="eyebrow">New Collection 2026</p>
+            <h1>The Art of<br><em>Rare Beauty</em></h1>
+            <p class="hero-text">
+                Handpicked from the world's finest ateliers — each fragrance,
+                each formula, each ritual chosen for its singular ability to move you.
+            </p>
+            <a routerLink="/shop" class="btn-skins btn-skins-white">Discover</a>
+        </div>
+    </div>
+    <div class="hero-scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     COLLECTION INTRO
+══════════════════════════════════ -->
+<section class="collection-intro">
+    <div class="container">
+        <p class="section-label">Our Philosophy</p>
+        <div class="divider-line"></div>
+        <h2>Our Collection</h2>
+        <p class="intro-text">
+            Discover our range of niche, artisan, and hand crafted brands
+            from around the world, each with their own story to tell.
+        </p>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CATEGORY GRID
+══════════════════════════════════ -->
+<section class="category-grid">
+    <div class="container">
+        <div class="row g-3">
+
+            <!-- Fragrance -->
+            <div class="col-6 col-sm-4 col-md">
+                <a routerLink="/shop" [queryParams]="{ category: 'fragrance' }" class="cat-item">
+
+                    <div class="cat-img">
+                        <img src="https://res.cloudinary.com/dsao6ghfo/image/upload/v1784297055/How-to-layer-perfume-scent-fragrance-feature-image_ivnmuu.jpg"
+                            alt="Fragrance">
+                    </div>
+
+                    <p class="cat-name">
+                        Fragrance
+                    </p>
+
+                </a>
+            </div>
+
+
+
+            <!-- Makeup -->
+            <div class="col-6 col-sm-4 col-md">
+
+                <a routerLink="/shop" [queryParams]="{ category: 'make-up' }" class="cat-item">
+
+                    <div class="cat-img">
+
+                        <img src="https://res.cloudinary.com/dsao6ghfo/image/upload/v1784296934/81ICnHH89FL_qlwkh9.jpg"
+                            alt="Makeup">
+
+                    </div>
+
+                    <p class="cat-name">
+                        Makeup
+                    </p>
+
+                </a>
+
+            </div>
+
+
+
+
+            <!-- Skin & Body Care -->
+            <div class="col-6 col-sm-4 col-md">
+
+                <a routerLink="/shop" [queryParams]="{ category: 'care' }" class="cat-item">
+
+
+                    <div class="cat-img">
+
+                        <img src="https://res.cloudinary.com/dsao6ghfo/image/upload/v1784297139/65c9bf7bf81c034b07e660c3_cover-1-a-detailed-guide-on-how-to-choose-the-best-body-lotion-for-your-skin-type-65c4ce23c8afb_i4x5yh.webp"
+                            alt="Skin & Body Care">
+
+                    </div>
+
+
+                    <p class="cat-name">
+                        Skin &amp; Body Care
+                    </p>
+
+
+                </a>
+
+            </div>
+
+
+
+
+
+            <!-- Hair Care -->
+            <div class="col-6 col-sm-4 col-md">
+
+                <a routerLink="/shop" [queryParams]="{ category: 'hair-care' }" class="cat-item">
+
+
+                    <div class="cat-img">
+
+                        <img src="https://res.cloudinary.com/dsao6ghfo/image/upload/v1784297211/octblogs2021_0002_Layer_2_dvv96q.jpg"
+                            alt="Hair Care">
+
+                    </div>
+
+
+                    <p class="cat-name">
+                        Hair Care
+                    </p>
+
+
+                </a>
+
+            </div>
+
+
+
+
+
+            <!-- Skin Exclusive -->
+            <div class="col-6 col-sm-4 col-md">
+
+                <a routerLink="/shop" [queryParams]="{ collections: 'skin-exclusive' }" class="cat-item">
+
+
+                    <div class="cat-img">
+
+                        <img src="https://res.cloudinary.com/dsao6ghfo/image/upload/v1784297308/be36fab8-b42e-47cc-86ba-97db978e32f0_uylts3.webp"
+                            alt="Skin Exclusive">
+
+                    </div>
+
+
+                    <p class="cat-name">
+                        Skin Exclusive
+                    </p>
+
+
+                </a>
+
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     NEW IN — SLIDER 1
+══════════════════════════════════ -->
+<section class="new-in-section">
+    <div class="container">
+        <div class="new-in-header">
+            <p class="section-label">Just Arrived</p>
+            <div class="divider-line"></div>
+            <h2>New In</h2>
+            <p class="intro-text">
+                Discover a selection of the latest and greatest products
+                recently added to the Skins family.
+            </p>
+            <a routerLink="/shop" [queryParams]="{ collections: 'new-arrivals' }" class="btn-skins">
+
+                Shop Now
+
+            </a>
+        </div>
+
+        <!-- Owl Carousel -->
+        <!-- Owl Carousel -->
+       <app-sliders [products]="newArrivals"></app-sliders>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     MID BANNER 1
+══════════════════════════════════ -->
+<section class="mid-banner dark-banner">
+    <div class="mid-banner-bg dark"></div>
+    <div class="container py-5">
+        <div class="mid-banner-content">
+            <p class="eyebrow">Skins Exclusive</p>
+            <h2>Rituals Worth<br><em>Remembering</em></h2>
+            <p>
+                We seek out the makers who put intention into every drop —
+                who believe that beauty is not bought, but earned through
+                craft, patience, and obsession.
+            </p>
+            <a routerLink="/shop" [queryParams]="{ collections: 'skin-exclusive' }" class="btn-skins btn-skins-white">Explore Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     NEW IN — SLIDER 2
+══════════════════════════════════ -->
+<section class="new-in-section">
+    <div class="container">
+        <div class="new-in-header">
+            <p class="section-label">Selling</p>
+            <div class="divider-line"></div>
+            <h2>BESTSELLERS</h2>
+            <p class="intro-text">
+                Discover a curated collection of our most-loved most-shopped products.
+            </p>
+            <a routerLink="/shop" [queryParams]="{ collections: 'best-sellers' }" class="btn-skins">
+
+                Shop Now
+
+            </a>
+        </div>
+
+        <!-- Owl Carousel -->
+       <app-sliders [products]="bestSellers"></app-sliders>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CURATED BY BRANDS
+══════════════════════════════════ -->
+<!-- CURATED BY BRANDS -->
+<section class="curated">
+    <div class="container">
+        <p class="section-label">Expert Selection</p>
+        <div class="divider-line"></div>
+        <h2>Curated By Brands</h2>
+        <p class="intro-text">
+            From timeless icons to new creations, our Skins Experts
+            now recommend these products to you.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- Brand Card 1 -->
+            <div class="col-md-6">
+                <div class="brand-card">
+                    <div class="brand-card-img">
+                        <img src="https://res.cloudinary.com/dsao6ghfo/image/upload/v1785060906/EspaceMaquillage-Hourglass-1024x575_wwnb3c.jpg" class="img-fluid w-100"
+                            alt="Insimbi Oudh Collection">
+                    </div>
+                    <div class="brand-card-body">
+                        <p class="eyebrow">New Collection</p>
+                        <h3>Introducing Insimbi Oudh</h3>
+                        <p>Grounded. Addictive. Hard to forget. A richly complex oud
+                            that anchors itself in earth and smoke before lifting into
+                            something entirely its own.</p>
+                        <a routerLink="/shop" [queryParams]="{ collections: 'new-arrivals' }" class="experience-link">
+                            Experience Now <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Card 2 -->
+            <div class="col-md-6">
+                <div class="brand-card">
+                    <div class="brand-card-img">
+                        <img src="https://res.cloudinary.com/dsao6ghfo/image/upload/v1785060907/b100c3_zpcj2w.jpg" class="img-fluid w-100"
+                            alt="Constellation Diamond Fragrance">
+                    </div>
+                    <div class="brand-card-body">
+                        <p class="eyebrow">Skins Exclusive</p>
+                        <h3>Constellation Diamond</h3>
+                        <p>A luminous fragrance, capturing the thrill of discovery.
+                            Sparkling white florals above a warm musk —
+                            like starlight on your skin.</p>
+                        <a routerLink="/shop" [queryParams]="{ collections: 'skin-exclusive' }" class="experience-link">
+                            Experience Now <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     MID BANNER 2
+══════════════════════════════════ -->
+<section class="mid-banner light-banner">
+    <div class="mid-banner-bg light"></div>
+    <div class="container py-5">
+        <div class="mid-banner-content">
+            <p class="eyebrow">Sample Service</p>
+            <h2>Try Before<br>You Commit</h2>
+            <p>
+                Experience any fragrance in our collection before you buy.
+                Our complimentary sample service lets you discover your
+                next signature scent from the comfort of home.
+            </p>
+            <a routerLink="/shop" [queryParams]="{ category: 'fragrance' }" class="btn-skins">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     STORIES
+══════════════════════════════════ -->
+<!-- STORIES SECTION -->
+<section class="stories">
+    <div class="container">
+        <p class="section-label">Behind The Brand</p>
+        <div class="divider-line"></div>
+        <h2>Stories</h2>
+        <p class="intro-text">
+            From timeless icons to new creations, our Skins Experts
+            now recommend these products to you.
+        </p>
+
+        <div class="stories-grid">
+
+            <!-- Wide Story -->
+            <div class="story-card story-wide">
+                <div class="story-img wide">
+                    <img src="https://res.cloudinary.com/dsao6ghfo/image/upload/v1785061783/the-tradition-of-arabic-perfumes-and-bakhoor-01_va3d2p.jpg" class="img-fluid w-100"
+                        alt="The Oud Route: Ancient Perfumery">
+                </div>
+                <div class="story-body">
+                    <p class="eyebrow">Brand Story</p>
+                    <h3>The Oud Route: A Journey Through Ancient Perfumery</h3>
+                    <p>How the rarest ingredient in the world found its way from the
+                        forests of Southeast Asia to the world's most coveted fragrances
+                        — and what makes each drop irreplaceable.</p>
+                </div>
+            </div>
+
+            <!-- Tall Story -->
+            <div class="story-card story-tall">
+                <div class="story-img tall">
+                    <img src="https://res.cloudinary.com/dsao6ghfo/image/upload/v1785061880/wild-chilean-rosehip-seed-oil12_2x_7e42dd23-f468-4436-b7a2-c0ff7d8c2e3a_s8enh5.jpg" class="img-fluid w-100"
+                        alt="Rosehip Fields of Patagonia">
+                </div>
+                <div class="story-body">
+                    <p class="eyebrow">Ingredient Feature</p>
+                    <h3>The Rosehip Fields of Patagonia</h3>
+                    <p>Our exclusive partnership with a small family farm at the tip
+                        of the world, where the cold and the wind produce the most
+                        potent rosehip on the planet.</p>
+                </div>
+            </div>
+
+            <!-- Medium Story -->
+            <div class="story-card story-med">
+                <div class="story-img medium">
+                    <img src="https://res.cloudinary.com/dsao6ghfo/image/upload/v1785061440/revitalish-beaute-kodd-magazine-scaled-1151x767_m17dnw.jpg" class="img-fluid w-100"
+                        alt="Meet The Maker - Antoine Lie">
+                </div>
+                <div class="story-body">
+                    <p class="eyebrow">Meet The Maker</p>
+                    <h3>Antoine Lie: The Outsider Who Changed Everything</h3>
+                    <p>The self-taught perfumer who broke every rule of the industry
+                        to create some of the most celebrated — and controversial —
+                        scents of the century.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,122 @@
+<!-- ══════════════════════════════════
+     WISHLIST GRID
+══════════════════════════════════ -->
+<section class="wishlist-section">
+  <div class="container">
+
+
+    <!-- PRODUCTS -->
+    <div 
+      class="wishlist-grid"
+      *ngIf="wishlistProducts.length > 0">
+
+
+      <div 
+        class="wishlist-card"
+        *ngFor="let prod of wishlistProducts"
+        [routerLink]="['/product-view', prod.slug]">
+
+
+        <div class="card-img-wrap">
+
+          <img 
+            [src]="prod.images[0]" 
+            [alt]="prod.name" />
+
+
+          <button 
+            class="remove-btn"
+            title="Remove from wishlist"
+            (click)="$event.stopPropagation(); removeFromWishlist(prod.id)">
+
+            <i class="bi bi-x"></i>
+
+          </button>
+
+
+        </div>
+
+
+
+        <div class="card-body">
+
+          <p class="card-brand">
+            {{prod.brand}}
+          </p>
+
+
+          <p class="card-name">
+            {{prod.name}}
+          </p>
+
+
+          <p class="card-price">
+            R{{prod.price}}
+          </p>
+
+
+          <button 
+            class="btn-add-cart"
+            (click)="$event.stopPropagation(); addToCart(prod)">
+
+            <i class="bi bi-bag-plus"></i>
+            Add to Cart
+
+          </button>
+
+
+        </div>
+
+
+      </div>
+
+
+    </div>
+
+
+
+
+    <!-- ══════════════════════════════════
+         EMPTY WISHLIST STATE
+    ══════════════════════════════════ -->
+
+    <div 
+      class="wishlist-empty"
+      *ngIf="wishlistProducts.length === 0">
+
+
+      <div class="empty-icon">
+
+        <i class="bi bi-heart"></i>
+
+      </div>
+
+
+      <h2 class="empty-title">
+        Your Wishlist is Empty
+      </h2>
+
+
+      <p class="empty-text">
+
+        You haven't saved any products yet.
+        Browse our collection and click the heart icon
+        to save your favourites here.
+
+      </p>
+
+
+      <a 
+       routerLink="/shop" [queryParams]="{ collection: 'new-arrivals' }"
+        class="btn-continue">
+
+        Continue Shopping
+
+      </a>
+
+
+    </div>
+
+
+  </div>
+</section>

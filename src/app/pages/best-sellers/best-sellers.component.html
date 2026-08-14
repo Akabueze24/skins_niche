@@ -1,0 +1,479 @@
+<!-- ══════════════════════════════════
+     BREADCRUMB
+══════════════════════════════════ -->
+<section class="breadcrumb-section">
+    <div class="container">
+        <nav class="breadcrumb-nav">
+            <a href="/">Home</a>
+            <span class="bc-divider"><i class="bi bi-chevron-right"></i></span>
+            <span class="bc-active">products</span>
+        </nav>
+    </div>
+</section>
+
+
+
+<!-- ══════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════ -->
+<section class="main-content">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- ── SIDEBAR ── -->
+            <div class="col-lg-3 col-md-4">
+                <div class="sidebar">
+
+                    <!-- Category -->
+                    <div class="filter-group">
+                        <div class="filter-header">
+                            <span>Category</span>
+                            <i class="bi bi-chevron-up" id="category-icon"></i>
+                        </div>
+                        <ul class="filter-list" id="category-list">
+                            <li>
+                                <a href="/newIn" class="filter-link active">
+                                    <i class="bi bi-chevron-right"></i> New In
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="/fragrance" class="filter-link">
+                                    <i class="bi bi-chevron-right"></i> Fragrance
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/make-up" class="filter-link">
+                                    <i class="bi bi-chevron-right"></i> Make-up
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/care" class="filter-link">
+                                    <i class="bi bi-chevron-right"></i> Care
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/hair-care" class="filter-link">
+                                    <i class="bi bi-chevron-right"></i> Hair Care
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="/best-sellers" class="filter-link">
+                                    <i class="bi bi-chevron-right"></i> Bestsellers
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/skin-exclusive" class="filter-link">
+                                    <i class="bi bi-chevron-right"></i> Skins Exclusives
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <!-- Brand -->
+                    <div class="filter-group">
+                        <div class="filter-header" (click)="toggleBrand()">
+                            <span>Brand</span>
+                            <i class="bi" [ngClass]="brandOpen ? 'bi-chevron-up' : 'bi-chevron-down'">
+                            </i>
+                        </div>
+
+                        <ul class="filter-list" *ngIf="brandOpen">
+                            <li><a href="#" class="filter-link">Aesop</a></li>
+                            <li><a href="#" class="filter-link">Byredo</a></li>
+                            <li><a href="#" class="filter-link">Caudalie</a></li>
+                            <li><a href="#" class="filter-link">Creed</a></li>
+                            <li><a href="#" class="filter-link">Diptyque</a></li>
+                            <li><a href="#" class="filter-link">Le Labo</a></li>
+                            <li><a href="#" class="filter-link">Maison Margiela</a></li>
+                            <li><a href="#" class="filter-link">Penhaligon's</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="filter-group">
+                        <div class="filter-header" (click)="togglePrice()">
+                            <span>Price</span>
+                            <i class="bi" [ngClass]="priceOpen ? 'bi-chevron-up' : 'bi-chevron-down'">
+                            </i>
+                        </div>
+
+                        <ul class="filter-list" *ngIf="priceOpen">
+                            <li><a href="#" class="filter-link">Under R500</a></li>
+                            <li><a href="#" class="filter-link">R500 – R1,000</a></li>
+                            <li><a href="#" class="filter-link">R1,000 – R2,000</a></li>
+                            <li><a href="#" class="filter-link">R2,000 – R5,000</a></li>
+                            <li><a href="#" class="filter-link">Over R5,000</a></li>
+                        </ul>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- ── PRODUCTS ── -->
+            <div class="col-lg-9 col-md-8">
+
+                <!-- Toolbar -->
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <button class="view-btn active" title="Grid View">
+                            <i class="bi bi-grid"></i>
+                        </button>
+                        <button class="view-btn" title="List View">
+                            <i class="bi bi-list-ul"></i>
+                        </button>
+                        <!-- <span class="product-count">Showing 12 of 48 products</span> -->
+                    </div>
+                    <div class="toolbar-right">
+                        <label class="sort-label">Sort By</label>
+                        <select class="sort-select">
+                            <option>New</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Name: A to Z</option>
+                            <option>Name: Z to A</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="product-grid">
+
+                    <!-- Card 1 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="../../../assets/Screenshot 2025-08-12 050722.png"
+                                class="img-fluid w-100 product-image" alt="Aesop Moroccan Shaving Duet">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <a href="/product-view" class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Aesop</p>
+                            <p class="card-name">Moroccan Shaving Duet</p>
+                            <p class="card-price">R 2,300.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/penhaligons-body-wash.jpg"
+                                class="img-fluid w-100 product-image" alt="Penhaligon's Posh Wash Syconia Body Wash">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Penhaligon's</p>
+                            <p class="card-name">Posh Wash Syconia Body Wash 500ml</p>
+                            <p class="card-price">R 1,340.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/penhaligons-body-lotion.jpg"
+                                class="img-fluid w-100 product-image" alt="Penhaligon's Posh Wash Syconia Body Lotion">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Penhaligon's</p>
+                            <p class="card-name">Posh Wash Syconia Body Lotion 500ml</p>
+                            <p class="card-price">R 1,520.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/caudalie-toner.jpg" class="img-fluid w-100 product-image"
+                                alt="Caudalie Vinopure Purifying Toner">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Caudalie</p>
+                            <p class="card-name">Vinopure Purifying Toner</p>
+                            <p class="card-price">From R 460.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/caudalie-glycolic.jpg"
+                                class="img-fluid w-100 product-image"
+                                alt="Caudalie Vinoperfect Brightening Glycolic Essence">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Caudalie</p>
+                            <p class="card-name">Vinoperfect Brightening Glycolic Essence</p>
+                            <p class="card-price">R 890.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/caudalie-spf.jpg" class="img-fluid w-100 product-image"
+                                alt="Caudalie Vinopure SPF 50+ Mattifying Fluid">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Caudalie</p>
+                            <p class="card-name">Vinopure SPF 50+ Mattifying Fluid</p>
+                            <p class="card-price">R 1,100.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/caudalie-cleanser.jpg"
+                                class="img-fluid w-100 product-image" alt="Caudalie Vinopure Purifying Gel Cleanser">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Caudalie</p>
+                            <p class="card-name">Vinopure Purifying Gel Cleanser</p>
+                            <p class="card-price">R 750.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 8 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/byredo-body-lotion.jpg"
+                                class="img-fluid w-100 product-image" alt="Byredo Bal d'Afrique Body Lotion">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Byredo</p>
+                            <p class="card-name">Bal d'Afrique Body Lotion</p>
+                            <p class="card-price">R 1,850.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 9 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/diptyque-philosykos.jpg"
+                                class="img-fluid w-100 product-image" alt="Diptyque Philosykos Eau de Parfum">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Diptyque</p>
+                            <p class="card-name">Philosykos Eau de Parfum 75ml</p>
+                            <p class="card-price">R 3,200.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 10 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/le-labo-santal.jpg" class="img-fluid w-100 product-image"
+                                alt="Le Labo Santal 33 Eau de Parfum">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Le Labo</p>
+                            <p class="card-name">Santal 33 Eau de Parfum 50ml</p>
+                            <p class="card-price">R 4,100.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 11 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/margiela-sailing-day.jpg"
+                                class="img-fluid w-100 product-image" alt="Maison Margiela Replica Sailing Day">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Maison Margiela</p>
+                            <p class="card-name">Replica Sailing Day EDT 100ml</p>
+                            <p class="card-price">R 2,850.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 12 -->
+                    <div class="product-card">
+                        <div class="card-img-wrap">
+                            <span class="badge-new">NEW</span>
+                            <img src="assets/images/products/creed-aventus.jpg" class="img-fluid w-100 product-image"
+                                alt="Creed Aventus Eau de Parfum">
+                            <div class="card-actions">
+                                <button class="action-btn" title="Wishlist">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                                <button class="action-btn" title="Quick View">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-brand">Creed</p>
+                            <p class="card-name">Aventus Eau de Parfum 100ml</p>
+                            <p class="card-price">R 6,500.00</p>
+                            <button class="btn-add-cart">
+                                <i class="bi bi-bag-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /product-grid -->
+
+
+                <!-- ── PAGINATION ── -->
+                <div class="pagination-wrap">
+                    <nav>
+                        <ul class="pagination-list">
+                            <li>
+                                <a href="#" class="page-btn disabled">
+                                    <i class="bi bi-chevron-left"></i>
+                                </a>
+                            </li>
+                            <li><a href="#" class="page-btn active">1</a></li>
+                            <li><a href="#" class="page-btn">2</a></li>
+                            <li><a href="#" class="page-btn">3</a></li>
+                            <li><a href="#" class="page-btn">4</a></li>
+                            <li><span class="page-ellipsis">...</span></li>
+                            <li><a href="#" class="page-btn">8</a></li>
+                            <li>
+                                <a href="#" class="page-btn">
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+            </div>
+            <!-- /products col -->
+
+        </div>
+    </div>
+</section>
